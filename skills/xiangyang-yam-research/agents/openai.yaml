@@ -1,0 +1,4 @@
+interface:
+  display_name: "襄阳山药课题研究"
+  short_description: "面向襄阳山药连作障碍的文献、试验设计、微生物组和数据分析助手"
+  default_prompt: "Use $xiangyang-yam-research to turn this research request into a rigorous, evidence-based Chinese work plan."
