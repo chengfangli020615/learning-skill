@@ -33,6 +33,25 @@ skills/xiangyang-yam-research/
 - `assets/analysis-project-charter.md`
 - `scripts/audit_research_data.py`
 
+## 数据记录模板
+
+正式田间、实验室和微生物分析数据模板位于：
+
+```text
+templates/xiangyang-yam-research/
+├─ 山药正式试验数据记录模板.xlsx
+├─ 山药正式试验变量字典.csv
+└─ build_research_data_template.py
+```
+
+Excel 模板包含 17 个工作表和 246 个字段，覆盖试验信息、处理、随机化、播种、环境、病虫害、收获、土壤样本、实验室结果、微生物元数据、成本、数据变更和质量检查。
+
+下载：
+
+- [山药正式试验数据记录模板.xlsx](templates/xiangyang-yam-research/山药正式试验数据记录模板.xlsx)
+- [山药正式试验变量字典.csv](templates/xiangyang-yam-research/山药正式试验变量字典.csv)
+- [模板生成脚本](templates/xiangyang-yam-research/build_research_data_template.py)
+
 ## 安装
 
 将技能文件夹复制到个人 Codex Skills 目录。
@@ -69,4 +88,3 @@ $xiangyang-yam-research 帮我查新，判断本地菌定殖时间窗这个研�
 仓库只保存方法、模板和代码，不保存真实田间原始数据、账户凭据或其他敏感信息。
 
 技能中的分析工具用于质量检查和可复现分析，不得替代试验设计审查、统计审核或导师确认。
-
