@@ -1,0 +1,280 @@
+{
+  "workflow": "yam-continuous-cropping",
+  "version": "1.0.0",
+  "as_of": "2026-12-16",
+  "status": "pass",
+  "deterministic": {
+    "status": "pass",
+    "files": [
+      "analysis.json",
+      "quality_report.json",
+      "randomized_layouts.json",
+      "summary.md"
+    ],
+    "hashes": {
+      "analysis.json": "df73cca19ee70de943c41916863efb44d984a3da48c61910d3bdcbd2b66b2021",
+      "quality_report.json": "1837017a9fbf6a4a916a3707f9a652aa96f8a12403f560282d6b5e907552ad50",
+      "randomized_layouts.json": "6adaa820b9f1270ab413de01ba3babdde8d82c0548d93a1fa9ae2fae2cb518c1",
+      "summary.md": "655502df1a1b39f7367e42f226742c00f38a9541214bbb595216e24bb6489d50"
+    },
+    "detail": "重跑 analyze-literature.mjs 后 4 个输出 SHA-256 全部一致"
+  },
+  "tests": {
+    "status": "pass",
+    "passed": 8,
+    "total": 8,
+    "failed": 0,
+    "command": "node --test --test-reporter=tap tests/stats.test.mjs",
+    "detail": "exit 0"
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "name": "来源",
+      "status": "pass",
+      "detail": "9 项检查通过。每个数值都能追溯到 CSV 行与文献/原始记录；SKILL、来源映射与调用记录齐全。"
+    },
+    {
+      "id": "G2",
+      "name": "结构",
+      "status": "pass",
+      "detail": "7 项检查通过。必需字段齐全、无重复 ID、处理与区组平衡（或明确记录缺失）。"
+    },
+    {
+      "id": "G3",
+      "name": "数值",
+      "status": "pass",
+      "detail": "8 项检查通过。核心派生指标可由脚本重现；相同种子下结果逐字节一致。"
+    },
+    {
+      "id": "G4",
+      "name": "统计",
+      "status": "pass",
+      "detail": "3 项检查通过。同时报告效应量/描述统计与不确定性；功效模拟种子与次数可查。"
+    },
+    {
+      "id": "G5",
+      "name": "解读",
+      "status": "pass",
+      "detail": "4 项检查通过。页面和摘要中不存在把文献值/模拟值写成襄阳实测值的表述。"
+    },
+    {
+      "id": "G6",
+      "name": "可访问性",
+      "status": "pass",
+      "detail": "4 项检查通过。中文页面含语义结构、键盘可操作控件、足够对比度与移动端布局。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "G1-skill",
+      "name": "SKILL 定义与 frontmatter",
+      "status": "pass",
+      "detail": "name=yam-continuous-cropping，description/metadata 完整"
+    },
+    {
+      "id": "G1-resources",
+      "name": "SKILL 章节与配套资源",
+      "status": "pass",
+      "detail": "6 个核心章节与 9 个配套文件齐全"
+    },
+    {
+      "id": "G1-references",
+      "name": "来源映射与解读护栏",
+      "status": "pass",
+      "detail": "两篇论文 DOI、SD 假设、标准范围与品种名核对均已写入参考文档"
+    },
+    {
+      "id": "G1-data",
+      "name": "公开证据输入表",
+      "status": "pass",
+      "detail": "3 张证据 CSV 与 context.json 均存在"
+    },
+    {
+      "id": "G1-context",
+      "name": "研究背景与来源元数据",
+      "status": "pass",
+      "detail": "context.json 记录 5 类来源、6 条局限"
+    },
+    {
+      "id": "G3-deterministic",
+      "name": "固定种子输出可重现",
+      "status": "pass",
+      "detail": "重跑 analyze-literature.mjs 后 4 个输出 SHA-256 全部一致"
+    },
+    {
+      "id": "G2-trial-schema",
+      "name": "本地试验模板结构",
+      "status": "pass",
+      "detail": "4/4 本地试验模板表头通过，无缺列/多列"
+    },
+    {
+      "id": "G2-analysis-json",
+      "name": "分析包 JSON 可解析",
+      "status": "pass",
+      "detail": "analysis.json v1.0.0 可读取"
+    },
+    {
+      "id": "G1-provenance",
+      "name": "分析包元数据与来源",
+      "status": "pass",
+      "detail": "workflow=yam-continuous-cropping，version=1.0.0，as_of=2026-12-16，simulation_runs=345600"
+    },
+    {
+      "id": "G2-quality",
+      "name": "分析包内部 QC",
+      "status": "pass",
+      "detail": "status=pass；6 项 pass、3 项 note"
+    },
+    {
+      "id": "G3-finite",
+      "name": "数值有限性",
+      "status": "pass",
+      "detail": "无 NaN/Infinity，全部数值有限"
+    },
+    {
+      "id": "G2-cropping",
+      "name": "连作梯度结构",
+      "status": "pass",
+      "detail": "C0–C3 共 4 个处理、每处理 n=3 复合样，核心字段齐全"
+    },
+    {
+      "id": "G2-taxa",
+      "name": "真菌属热图矩阵",
+      "status": "pass",
+      "detail": "11 个展示属 × 4 个处理，相对丰度均在 [0,1]"
+    },
+    {
+      "id": "G3-pressure",
+      "name": "连作压力指数复现",
+      "status": "pass",
+      "detail": "C0 2.7 / C1 25.4 / C2 91.0 / C3 75.1"
+    },
+    {
+      "id": "G3-sensitivity",
+      "name": "留一指标敏感性",
+      "status": "pass",
+      "detail": "4 个留一情景；去掉病原相关属负载后 C3 98.6 > C2 88.0"
+    },
+    {
+      "id": "G4-uncertainty",
+      "name": "不确定性报告与 SD 假设",
+      "status": "pass",
+      "detail": "6 项参数 bootstrap（1500 draws）均给出 low/median/high，并注明按 SD 假设"
+    },
+    {
+      "id": "G2-trichoderma",
+      "name": "木霉试验结构与显著性",
+      "status": "pass",
+      "detail": "5 个处理；CK=100；T4=131.77（+31.77%）且仅 T4 显著"
+    },
+    {
+      "id": "G4-effects",
+      "name": "效应量与 95% 区间",
+      "status": "pass",
+      "detail": "T1–T4 的 4 项养分均给出 Hedges’ g 与近似 95% CI"
+    },
+    {
+      "id": "G3-yield-correlation",
+      "name": "养分指数与产量相关",
+      "status": "pass",
+      "detail": "T3 养分指数 151.6 > T4 148.3；r=0.39（n=5，探索性）"
+    },
+    {
+      "id": "G3-power-grid",
+      "name": "功效模拟网格完整性",
+      "status": "pass",
+      "detail": "首年 144 + 次年 144 个情景 × 1200 次 = 345,600 次模拟"
+    },
+    {
+      "id": "G3-default-blocks",
+      "name": "默认情景功效读数",
+      "status": "pass",
+      "detail": "CV 15% / lift 30%：首年需 7 区组；次年 D 4、M 5、D×M >8；4 区组首年 50.4%、交互 9.0%"
+    },
+    {
+      "id": "G2-layouts",
+      "name": "随机化区组布局平衡",
+      "status": "pass",
+      "detail": "首年 12 小区（4 区组 × 3 处理）、次年 24 小区（4 区组 × 2×3）均平衡且与 randomized_layouts.json 一致"
+    },
+    {
+      "id": "G3-sync",
+      "name": "仓库与站点产物逐字节一致",
+      "status": "pass",
+      "detail": "9 组共享产物 SHA-256 一致"
+    },
+    {
+      "id": "G4-tests",
+      "name": "统计与试验分析自动化测试",
+      "status": "pass",
+      "detail": "8/8 通过，失败 0"
+    },
+    {
+      "id": "G1-readme",
+      "name": "README 复现与部署文档",
+      "status": "pass",
+      "detail": "README 含工作流、复现命令、数据边界与 Pages 部署说明"
+    },
+    {
+      "id": "G1-log",
+      "name": "工作流调用记录",
+      "status": "pass",
+      "detail": "调用记录含命令、模拟次数、测试 8/8、浏览器交互 17/17 与数据边界"
+    },
+    {
+      "id": "G1-pages-workflow",
+      "name": "GitHub Pages 部署工作流",
+      "status": "pass",
+      "detail": "pages.yml 含测试/校验、Pages 构建上传与部署步骤"
+    },
+    {
+      "id": "G6-required-files",
+      "name": "站点必需资源",
+      "status": "pass",
+      "detail": "14 个站点文件齐全，CSS/JS 本地加载"
+    },
+    {
+      "id": "G6-links",
+      "name": "站内链接与页面锚点",
+      "status": "pass",
+      "detail": "本地资源链接全部存在，页面内锚点全部可解析"
+    },
+    {
+      "id": "G5-placeholders",
+      "name": "页面无占位内容",
+      "status": "pass",
+      "detail": "未发现 TODO/TBD/占位符"
+    },
+    {
+      "id": "G5-site-identity",
+      "name": "页面数据身份与边界措辞",
+      "status": "pass",
+      "detail": "页面明确标注不含襄阳本地实测结果，并包含 SD 假设、标准范围与品种名核对"
+    },
+    {
+      "id": "G5-summary-identity",
+      "name": "摘要数据身份与边界",
+      "status": "pass",
+      "detail": "summary.md 含数据身份、SD 假设、标准范围与品种名说明"
+    },
+    {
+      "id": "G5-guardrails",
+      "name": "SKILL 解读护栏",
+      "status": "pass",
+      "detail": "SKILL 明确数据身份、标准范围、品种名与效应量护栏"
+    },
+    {
+      "id": "G6-accessibility",
+      "name": "语义结构与键盘可操作",
+      "status": "pass",
+      "detail": "zh-CN 语言、main/h1/nav、ARIA 标签、skip-link、focus-visible 与 tab 键盘导航齐全"
+    },
+    {
+      "id": "G6-responsive",
+      "name": "响应式、减弱动效与打印样式",
+      "status": "pass",
+      "detail": "包含 620px 移动端断点、prefers-reduced-motion 与打印样式"
+    }
+  ]
+}

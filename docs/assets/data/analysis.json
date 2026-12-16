@@ -1,0 +1,5191 @@
+{
+  "meta": {
+    "workflow": "yam-continuous-cropping",
+    "version": "1.0.0",
+    "title": "襄阳山药连作障碍缓解试验",
+    "subtitle": "从 U 型槽到土壤微生态重建的数据分析工作流",
+    "as_of": "2026-12-16",
+    "generated_by": "skills/yam-continuous-cropping/scripts/analyze-literature.mjs",
+    "deterministic": true,
+    "simulation_runs": 345600
+  },
+  "context": {
+    "title": "襄阳山药连作障碍缓解试验",
+    "subtitle": "从 U 型槽到土壤微生态重建的数据分析工作流",
+    "generated_for": "AI4S 课程项目 · 襄阳山药真实科研需求",
+    "as_of": "2026-12-16",
+    "local_context": {
+      "region": "湖北省襄阳市襄城区卧龙镇及周边汉江冲积洲滩",
+      "cultivar_project": "酒精黄",
+      "cultivar_public_note": "襄阳市农业农村局公开报道将当地主导品种写作‘九斤黄’。本工作流尊重项目组使用的‘酒精黄’口径，并在试验建档时要求核对品种登记名、地方别名与种源档案。",
+      "fallow_years_project": "6–7 年",
+      "benchmark": {
+        "planting_area_mu": 20000,
+        "households": 4800,
+        "annual_output_tonnes": 100000,
+        "annual_sales_yi_cny": 4.6,
+        "public_reported_variety": "九斤黄",
+        "source": "襄阳市农业农村局，2024-11-08，《一根山药托起一座山药小镇》"
+      },
+      "constraint": "现有主流垂直打孔栽培连作障碍突出；蔬菜所任务饱和，由项目科室承接并牵头，需以低风险试点逐步形成可推广方案。"
+    },
+    "trial_plan": {
+      "year1": {
+        "question": "U 型槽（优型槽）与斜槽在襄阳连作地块是否适配，能否在不大幅牺牲商品产量的前提下改善收获与土壤处理条件？",
+        "design": "随机完全区组（RCBD），3 个栽培模式 × 4–6 个区组（若以确证性检验为目标，按功效模拟建议扩至 7 区组）",
+        "treatments": [
+          "垂直打孔（农户对照）",
+          "U 型槽 / 优型槽",
+          "斜槽 / 定向槽"
+        ],
+        "primary_endpoint": "商品薯产量（kg/667 m²）与商品率（%）",
+        "secondary_endpoints": [
+          "畸形率",
+          "根结线虫病情指数",
+          "出苗率与长势",
+          "收获工效与破薯率",
+          "槽体材料与人工成本"
+        ],
+        "suggested_area": "每小区 20–30 m²，区间保护行 ≥ 0.5 m；实际面积按基地农机与槽体规格预注册"
+      },
+      "year2": {
+        "question": "在首年胜出的槽型上，土壤消杀与菌肥重建是否具有加和或协同效应？最佳菌肥类型与剂量是什么？",
+        "design": "田间 2×3 析因 RCBD（消杀 2 水平 × 菌肥 3 水平 × 4 个区组 = 24 小区）；另设 4 剂量梯度验证",
+        "disinfection_levels": [
+          "D0 不消杀",
+          "D1 本地合规靶向消杀（药剂与安全间隔由植保部门确认）"
+        ],
+        "inoculant_levels": [
+          "M0 不接种",
+          "M1 复合木霉（候选，参考 T4）",
+          "M2 芽孢杆菌 + 木霉复合菌群（本地合规产品候选）"
+        ],
+        "dose_trial": "在胜出菌肥组合上比较 0、0.5×、1×、2× 推荐剂量，4 个区组 × 4 剂量 = 16 小区",
+        "primary_endpoint": "商品薯产量、根结线虫/土传病害病情指数",
+        "microbiome": "16S/ITS 扩增子测序：α 多样性、Bray–Curtis PCoA + PERMANOVA、差异属与接种菌定殖"
+      },
+      "long_term": {
+        "continuous_trials": "连续多年追踪复种后的产量稳定性、病害回弹与土壤微生态恢复轨迹，形成论文、专利/标准与推广规程。",
+        "germplasm": "以本地老品种‘酒精黄’为骨干，引入河南/山东等资源库种质，先做隔离检疫与遗传多样性评估，再开展配合力测定与杂交选育。"
+      }
+    },
+    "data_sources": {
+      "cropping": {
+        "citation": "Liu G, Liu W, Chen X, et al. Short-Term Continuous Cropping of Dioscorea polystachya Alters the Rhizosphere Soil Microbiome and Degrades Soil Fertility. Agronomy, 2026, 16(1): 59.",
+        "doi": "10.3390/agronomy16010059",
+        "url": "https://www.mdpi.com/2073-4395/16/1/59",
+        "license": "CC BY 4.0（开放获取）",
+        "site": "山东省菏泽市陈集镇，黄河冲积平原沙质土；2023-11 采样；C0–C3 各 n=3 复合样",
+        "extracted": "Table 1（pH、有机质、CEC）、真菌属相对丰度表、3.3.1 节 ASV 丰富度；正文摘要的养分与酶活降幅"
+      },
+      "trichoderma": {
+        "citation": "程欢欢, 王琰, 袁紫仪, 等. 促生木霉菌施用对山药生长及土壤微生物区系的影响. 土壤, 2025, 57(5): 1025–1033.",
+        "doi": "10.13758/j.cnki.tr.2025.05.009",
+        "url": "http://soils.issas.ac.cn/html/tr/2025/5/tr202411110450.htm",
+        "site": "江苏省南京市六合区，江苏省农科院种植基地；2022-05 至 2022-10；定向槽种植；每处理 4 个重复小区（小区 3 m × 1.5 m）",
+        "extracted": "摘要与 2.1–2.3 节产量增幅、表 1 土壤理化性质、2.1 节生长性状增幅；图片 Fig.2 仅作核对"
+      },
+      "standard": {
+        "citation": "NY/T 4796—2025《山药连作障碍综合防控技术规程》. 农业农村部, 2025-12-09 发布, 2026-05-01 实施.",
+        "url": "http://www.aqsc.agri.cn/zlbz/bzgg/pgazzp/202604/P020260401621955977474.pdf",
+        "note": "标准适用于河北、山西、河南、山东等地沙质壤土；未列湖北，可作为技术参考而非襄阳直接合规依据。"
+      },
+      "extension": {
+        "citation": "全国农技中心粮食作物技术处. 2025 年全国山药生产技术指导意见. 2025-04-09.",
+        "url": "https://nyj.yl.gov.cn/yw_0/nyfw/njtg/202504/t20250409_1987677_wap.html",
+        "note": "南方产区包括湖北，用于区域生产背景与农艺核对。"
+      },
+      "cover_trial": {
+        "citation": "浅生定向槽坡面覆盖降温对淮山药生长和块茎膨大发育的影响. 中国蔬菜, 2025(5). DOI: 10.19928/j.cnki.1000-6346.2025.4005.",
+        "url": "https://www.cnveg.org/CN/10.19928/j.cnki.1000-6346.2025.4005",
+        "note": "定性证据：浅生定向槽内高温可导致块茎畸形，坡面覆盖降温可降低畸形率；首年试点须把高温与畸形率列为风险监测项。"
+      }
+    },
+    "limitations": [
+      "本网站展示的是公开论文数据复现与本地试验设计，不是襄阳本地试验结果；本地结论必须由 2027 年起采集的真实小区数据检验。",
+      "连作年限数据来自山东沙质土 n=3 复合样，属单点时间梯度替代（space-for-time）设计；不能外推因果强度或直接等同于襄阳土壤。",
+      "木霉试验来自江苏南京、定向槽模式、n=4 小区；T4 为 3 株复合，仅 T4 商品薯增产显著，换成襄阳本地菌株/产品前需再次验证。",
+      "论文表格‘±’未在可检索正文中明确标注为 SD 或 SE；本工作流在效应量与功效校准中按 SD 处理，并明确标注为‘规划假设’，不作为确证性推断。",
+      "NY/T 4796—2025 的明文适用范围不含湖北；在襄阳实施消杀和菌剂前须完成本地登记、农残、安全间隔与生态风险评估。",
+      "‘属’级相对丰度只能提示生态风险，不能单独证明致病性；需要分离培养、qPCR 或接种回接验证。"
+    ],
+    "field_calculator": {
+      "fallow_traditional_years": 6.5,
+      "fallow_target_years": 1.5,
+      "baseline_yield_kg_per_mu": 4000,
+      "note": "仅用于解释土地周转率的数学情景，不代表襄阳已实现产量或已缩短休耕年限。"
+    }
+  },
+  "provenance": [
+    {
+      "key": "cropping",
+      "citation": "Liu G, Liu W, Chen X, et al. Short-Term Continuous Cropping of Dioscorea polystachya Alters the Rhizosphere Soil Microbiome and Degrades Soil Fertility. Agronomy, 2026, 16(1): 59.",
+      "doi": "10.3390/agronomy16010059",
+      "url": "https://www.mdpi.com/2073-4395/16/1/59",
+      "license": "CC BY 4.0（开放获取）",
+      "site": "山东省菏泽市陈集镇，黄河冲积平原沙质土；2023-11 采样；C0–C3 各 n=3 复合样",
+      "extracted": "Table 1（pH、有机质、CEC）、真菌属相对丰度表、3.3.1 节 ASV 丰富度；正文摘要的养分与酶活降幅"
+    },
+    {
+      "key": "trichoderma",
+      "citation": "程欢欢, 王琰, 袁紫仪, 等. 促生木霉菌施用对山药生长及土壤微生物区系的影响. 土壤, 2025, 57(5): 1025–1033.",
+      "doi": "10.13758/j.cnki.tr.2025.05.009",
+      "url": "http://soils.issas.ac.cn/html/tr/2025/5/tr202411110450.htm",
+      "site": "江苏省南京市六合区，江苏省农科院种植基地；2022-05 至 2022-10；定向槽种植；每处理 4 个重复小区（小区 3 m × 1.5 m）",
+      "extracted": "摘要与 2.1–2.3 节产量增幅、表 1 土壤理化性质、2.1 节生长性状增幅；图片 Fig.2 仅作核对"
+    },
+    {
+      "key": "standard",
+      "citation": "NY/T 4796—2025《山药连作障碍综合防控技术规程》. 农业农村部, 2025-12-09 发布, 2026-05-01 实施.",
+      "url": "http://www.aqsc.agri.cn/zlbz/bzgg/pgazzp/202604/P020260401621955977474.pdf",
+      "note": "标准适用于河北、山西、河南、山东等地沙质壤土；未列湖北，可作为技术参考而非襄阳直接合规依据。"
+    },
+    {
+      "key": "extension",
+      "citation": "全国农技中心粮食作物技术处. 2025 年全国山药生产技术指导意见. 2025-04-09.",
+      "url": "https://nyj.yl.gov.cn/yw_0/nyfw/njtg/202504/t20250409_1987677_wap.html",
+      "note": "南方产区包括湖北，用于区域生产背景与农艺核对。"
+    },
+    {
+      "key": "cover_trial",
+      "citation": "浅生定向槽坡面覆盖降温对淮山药生长和块茎膨大发育的影响. 中国蔬菜, 2025(5). DOI: 10.19928/j.cnki.1000-6346.2025.4005.",
+      "url": "https://www.cnveg.org/CN/10.19928/j.cnki.1000-6346.2025.4005",
+      "note": "定性证据：浅生定向槽内高温可导致块茎畸形，坡面覆盖降温可降低畸形率；首年试点须把高温与畸形率列为风险监测项。"
+    }
+  ],
+  "cropping": {
+    "baseline": "C0",
+    "treatments": [
+      {
+        "treatment": "C0",
+        "label": "未种植对照（相邻地块）",
+        "crop_years": 0,
+        "is_unplanted_control": true,
+        "n": 3,
+        "ph_mean": 8.19,
+        "ph_sd": 0.04,
+        "om_mean": 12.64,
+        "om_sd": 0.16,
+        "cec_mean": 6.38,
+        "cec_sd": 0.15,
+        "fungal_asv": 827,
+        "unique_fungal_asv": 684,
+        "bacterial_asv": 3791,
+        "unique_bacterial_asv": 2512,
+        "mortierellaPct": 19.900000000000002,
+        "ilyonectriaPct": 0.5,
+        "pathogenGuildPct": 5.5,
+        "beneficialGuildPct": 23.8,
+        "pressureIndex": 2.657004830917873
+      },
+      {
+        "treatment": "C1",
+        "label": "连作 1 年",
+        "crop_years": 1,
+        "is_unplanted_control": false,
+        "n": 3,
+        "ph_mean": 8.46,
+        "ph_sd": 0.03,
+        "om_mean": 19.28,
+        "om_sd": 0.15,
+        "cec_mean": 8.23,
+        "cec_sd": 0.08,
+        "fungal_asv": 471,
+        "unique_fungal_asv": 326,
+        "bacterial_asv": 5371,
+        "unique_bacterial_asv": 3221,
+        "mortierellaPct": 22.1,
+        "ilyonectriaPct": 1.0999999999999999,
+        "pathogenGuildPct": 7.200000000000001,
+        "beneficialGuildPct": 37.1,
+        "pressureIndex": 25.41080258619523
+      },
+      {
+        "treatment": "C2",
+        "label": "连作 2 年",
+        "crop_years": 2,
+        "is_unplanted_control": false,
+        "n": 3,
+        "ph_mean": 8.76,
+        "ph_sd": 0.04,
+        "om_mean": 14.74,
+        "om_sd": 0.11,
+        "cec_mean": 33.62,
+        "cec_sd": 0.28,
+        "fungal_asv": 303,
+        "unique_fungal_asv": 190,
+        "bacterial_asv": 4179,
+        "unique_bacterial_asv": 1771,
+        "mortierellaPct": 1.4000000000000001,
+        "ilyonectriaPct": 1.7000000000000002,
+        "pathogenGuildPct": 30.7,
+        "beneficialGuildPct": 16.5,
+        "pressureIndex": 90.99694010709624
+      },
+      {
+        "treatment": "C3",
+        "label": "连作 3 年",
+        "crop_years": 3,
+        "is_unplanted_control": false,
+        "n": 3,
+        "ph_mean": 8.9,
+        "ph_sd": 0.04,
+        "om_mean": 13.48,
+        "om_sd": 0.03,
+        "cec_mean": 33.35,
+        "cec_sd": 0.18,
+        "fungal_asv": 201,
+        "unique_fungal_asv": 126,
+        "bacterial_asv": 3572,
+        "unique_bacterial_asv": 1393,
+        "mortierellaPct": 2.3,
+        "ilyonectriaPct": 2.6,
+        "pathogenGuildPct": 6.7,
+        "beneficialGuildPct": 17.5,
+        "pressureIndex": 75.10351966873706
+      }
+    ],
+    "relativeToBaseline": {
+      "C0": {
+        "ph_mean": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "om_mean": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "cec_mean": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "fungal_asv": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "unique_fungal_asv": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "bacterial_asv": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "unique_bacterial_asv": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "mortierella": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "ilyonectria": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "pathogen_guild": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        },
+        "beneficial_guild": {
+          "absoluteDelta": 0,
+          "relativePct": 0
+        }
+      },
+      "C1": {
+        "ph_mean": {
+          "absoluteDelta": 0.27000000000000135,
+          "relativePct": 3.2967032967033134
+        },
+        "om_mean": {
+          "absoluteDelta": 6.640000000000001,
+          "relativePct": 52.53164556962025
+        },
+        "cec_mean": {
+          "absoluteDelta": 1.8500000000000005,
+          "relativePct": 28.99686520376176
+        },
+        "fungal_asv": {
+          "absoluteDelta": -356,
+          "relativePct": -43.0471584038694
+        },
+        "unique_fungal_asv": {
+          "absoluteDelta": -358,
+          "relativePct": -52.33918128654971
+        },
+        "bacterial_asv": {
+          "absoluteDelta": 1580,
+          "relativePct": 41.67765761012925
+        },
+        "unique_bacterial_asv": {
+          "absoluteDelta": 709,
+          "relativePct": 28.22452229299363
+        },
+        "mortierella": {
+          "absoluteDelta": 0.021999999999999992,
+          "relativePct": 11.055276381909543
+        },
+        "ilyonectria": {
+          "absoluteDelta": 0.005999999999999999,
+          "relativePct": 119.99999999999997
+        },
+        "pathogen_guild": {
+          "absoluteDelta": 0.017000000000000008,
+          "relativePct": 30.909090909090924
+        },
+        "beneficial_guild": {
+          "absoluteDelta": 0.13299999999999998,
+          "relativePct": 55.882352941176464
+        }
+      },
+      "C2": {
+        "ph_mean": {
+          "absoluteDelta": 0.5700000000000003,
+          "relativePct": 6.959706959706964
+        },
+        "om_mean": {
+          "absoluteDelta": 2.0999999999999996,
+          "relativePct": 16.613924050632907
+        },
+        "cec_mean": {
+          "absoluteDelta": 27.24,
+          "relativePct": 426.9592476489028
+        },
+        "fungal_asv": {
+          "absoluteDelta": -524,
+          "relativePct": -63.361547762998796
+        },
+        "unique_fungal_asv": {
+          "absoluteDelta": -494,
+          "relativePct": -72.22222222222221
+        },
+        "bacterial_asv": {
+          "absoluteDelta": 388,
+          "relativePct": 10.234766552360854
+        },
+        "unique_bacterial_asv": {
+          "absoluteDelta": -741,
+          "relativePct": -29.498407643312103
+        },
+        "mortierella": {
+          "absoluteDelta": -0.185,
+          "relativePct": -92.96482412060301
+        },
+        "ilyonectria": {
+          "absoluteDelta": 0.012,
+          "relativePct": 240
+        },
+        "pathogen_guild": {
+          "absoluteDelta": 0.252,
+          "relativePct": 458.1818181818182
+        },
+        "beneficial_guild": {
+          "absoluteDelta": -0.07300000000000001,
+          "relativePct": -30.672268907563026
+        }
+      },
+      "C3": {
+        "ph_mean": {
+          "absoluteDelta": 0.7100000000000009,
+          "relativePct": 8.66910866910868
+        },
+        "om_mean": {
+          "absoluteDelta": 0.8399999999999999,
+          "relativePct": 6.645569620253163
+        },
+        "cec_mean": {
+          "absoluteDelta": 26.970000000000002,
+          "relativePct": 422.72727272727275
+        },
+        "fungal_asv": {
+          "absoluteDelta": -626,
+          "relativePct": -75.69528415961307
+        },
+        "unique_fungal_asv": {
+          "absoluteDelta": -558,
+          "relativePct": -81.57894736842105
+        },
+        "bacterial_asv": {
+          "absoluteDelta": -219,
+          "relativePct": -5.7768398839356365
+        },
+        "unique_bacterial_asv": {
+          "absoluteDelta": -1119,
+          "relativePct": -44.546178343949045
+        },
+        "mortierella": {
+          "absoluteDelta": -0.17600000000000002,
+          "relativePct": -88.44221105527639
+        },
+        "ilyonectria": {
+          "absoluteDelta": 0.020999999999999998,
+          "relativePct": 419.99999999999994
+        },
+        "pathogen_guild": {
+          "absoluteDelta": 0.012000000000000004,
+          "relativePct": 21.818181818181827
+        },
+        "beneficial_guild": {
+          "absoluteDelta": -0.06300000000000003,
+          "relativePct": -26.47058823529413
+        }
+      }
+    },
+    "taxa": [
+      {
+        "taxon": "Mortierella",
+        "guild": "potential_beneficial",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.199,
+            "sd": 0.18,
+            "relativeToMax": 0.9004524886877828
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.221,
+            "sd": 0.099,
+            "relativeToMax": 1
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.014,
+            "sd": 0.004,
+            "relativeToMax": 0.06334841628959276
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.023,
+            "sd": 0.007,
+            "relativeToMax": 0.10407239819004524
+          }
+        ]
+      },
+      {
+        "taxon": "Chaetomium",
+        "guild": "potential_beneficial",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.029,
+            "sd": 0.042,
+            "relativeToMax": 0.2
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.145,
+            "sd": 0.046,
+            "relativeToMax": 1
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.012,
+            "sd": 0.012,
+            "relativeToMax": 0.08275862068965519
+          },
+          {
+            "treatment": "C3",
+            "mean": 0,
+            "sd": 0,
+            "relativeToMax": 0
+          }
+        ]
+      },
+      {
+        "taxon": "Arthrobotrys",
+        "guild": "potential_beneficial",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.01,
+            "sd": 0.015,
+            "relativeToMax": 0.06578947368421052
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.005,
+            "sd": 0.008,
+            "relativeToMax": 0.03289473684210526
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.139,
+            "sd": 0.006,
+            "relativeToMax": 0.9144736842105264
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.152,
+            "sd": 0.042,
+            "relativeToMax": 1
+          }
+        ]
+      },
+      {
+        "taxon": "Fusarium",
+        "guild": "pathogen_associated",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.019,
+            "sd": 0.005,
+            "relativeToMax": 0.7599999999999999
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.025,
+            "sd": 0.012,
+            "relativeToMax": 1
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.002,
+            "sd": 0.001,
+            "relativeToMax": 0.08
+          },
+          {
+            "treatment": "C3",
+            "mean": 0,
+            "sd": 0,
+            "relativeToMax": 0
+          }
+        ]
+      },
+      {
+        "taxon": "Dactylonectria",
+        "guild": "pathogen_associated",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.013,
+            "sd": 0.003,
+            "relativeToMax": 0.07428571428571429
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.002,
+            "sd": 0.001,
+            "relativeToMax": 0.01142857142857143
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.175,
+            "sd": 0.055,
+            "relativeToMax": 1
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.035,
+            "sd": 0.014,
+            "relativeToMax": 0.20000000000000004
+          }
+        ]
+      },
+      {
+        "taxon": "Neocosmospora",
+        "guild": "pathogen_associated",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.018,
+            "sd": 0.014,
+            "relativeToMax": 0.15929203539823006
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.034,
+            "sd": 0.047,
+            "relativeToMax": 0.3008849557522124
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.113,
+            "sd": 0.023,
+            "relativeToMax": 1
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.006,
+            "sd": 0.003,
+            "relativeToMax": 0.05309734513274336
+          }
+        ]
+      },
+      {
+        "taxon": "Ilyonectria",
+        "guild": "pathogen_associated",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.005,
+            "sd": 0.001,
+            "relativeToMax": 0.19230769230769232
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.011,
+            "sd": 0.009,
+            "relativeToMax": 0.4230769230769231
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.017,
+            "sd": 0.001,
+            "relativeToMax": 0.653846153846154
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.026,
+            "sd": 0.003,
+            "relativeToMax": 1
+          }
+        ]
+      },
+      {
+        "taxon": "Alternaria",
+        "guild": "context",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.008,
+            "sd": 0.01,
+            "relativeToMax": 0.10958904109589042
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.073,
+            "sd": 0.028,
+            "relativeToMax": 1
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.002,
+            "sd": 0.001,
+            "relativeToMax": 0.027397260273972605
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.002,
+            "sd": 0,
+            "relativeToMax": 0.027397260273972605
+          }
+        ]
+      },
+      {
+        "taxon": "Calcarisporiella",
+        "guild": "context",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0,
+            "sd": 0,
+            "relativeToMax": 0
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.005,
+            "sd": 0.004,
+            "relativeToMax": 0.04032258064516129
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.124,
+            "sd": 0.041,
+            "relativeToMax": 1
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.001,
+            "sd": 0,
+            "relativeToMax": 0.008064516129032258
+          }
+        ]
+      },
+      {
+        "taxon": "Brunneochlamydosporium",
+        "guild": "context",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0.002,
+            "sd": 0.001,
+            "relativeToMax": 0.004484304932735426
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.001,
+            "sd": 0.002,
+            "relativeToMax": 0.002242152466367713
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.019,
+            "sd": 0.02,
+            "relativeToMax": 0.042600896860986545
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.446,
+            "sd": 0.043,
+            "relativeToMax": 1
+          }
+        ]
+      },
+      {
+        "taxon": "Fusidium",
+        "guild": "context",
+        "treatments": [
+          {
+            "treatment": "C0",
+            "mean": 0,
+            "sd": 0,
+            "relativeToMax": 0
+          },
+          {
+            "treatment": "C1",
+            "mean": 0.009,
+            "sd": 0.008,
+            "relativeToMax": 0.16666666666666666
+          },
+          {
+            "treatment": "C2",
+            "mean": 0.03,
+            "sd": 0.035,
+            "relativeToMax": 0.5555555555555556
+          },
+          {
+            "treatment": "C3",
+            "mean": 0.054,
+            "sd": 0.012,
+            "relativeToMax": 1
+          }
+        ]
+      }
+    ],
+    "guilds": [
+      {
+        "treatment": "C0",
+        "pathogenPct": 5.5,
+        "beneficialPct": 23.8,
+        "contextPct": 3.1
+      },
+      {
+        "treatment": "C1",
+        "pathogenPct": 7.200000000000001,
+        "beneficialPct": 37.1,
+        "contextPct": 9.3
+      },
+      {
+        "treatment": "C2",
+        "pathogenPct": 30.7,
+        "beneficialPct": 16.5,
+        "contextPct": 20.200000000000003
+      },
+      {
+        "treatment": "C3",
+        "pathogenPct": 6.7,
+        "beneficialPct": 17.5,
+        "contextPct": 52.5
+      }
+    ],
+    "pressure": {
+      "method": "四项方向化指标（0–100 极差标准化）等权平均；仅用于本数据集内相对比较。",
+      "indicators": [
+        {
+          "key": "alkalization",
+          "label": "pH 碱化",
+          "unit": "pH",
+          "direction": "high",
+          "rawValues": [
+            {
+              "treatment": "C0",
+              "value": 8.19
+            },
+            {
+              "treatment": "C1",
+              "value": 8.46
+            },
+            {
+              "treatment": "C2",
+              "value": 8.76
+            },
+            {
+              "treatment": "C3",
+              "value": 8.9
+            }
+          ],
+          "normalized": [
+            {
+              "treatment": "C0",
+              "value": 0
+            },
+            {
+              "treatment": "C1",
+              "value": 38.028169014084654
+            },
+            {
+              "treatment": "C2",
+              "value": 80.28169014084501
+            },
+            {
+              "treatment": "C3",
+              "value": 100
+            }
+          ]
+        },
+        {
+          "key": "fungalLoss",
+          "label": "真菌 ASV 丰富度损失",
+          "unit": "ASVs",
+          "direction": "low",
+          "rawValues": [
+            {
+              "treatment": "C0",
+              "value": 827
+            },
+            {
+              "treatment": "C1",
+              "value": 471
+            },
+            {
+              "treatment": "C2",
+              "value": 303
+            },
+            {
+              "treatment": "C3",
+              "value": 201
+            }
+          ],
+          "normalized": [
+            {
+              "treatment": "C0",
+              "value": 0
+            },
+            {
+              "treatment": "C1",
+              "value": 56.86900958466453
+            },
+            {
+              "treatment": "C2",
+              "value": 83.70607028753993
+            },
+            {
+              "treatment": "C3",
+              "value": 100
+            }
+          ]
+        },
+        {
+          "key": "mortierellaLoss",
+          "label": "Mortierella 损失",
+          "unit": "%",
+          "direction": "low",
+          "rawValues": [
+            {
+              "treatment": "C0",
+              "value": 19.900000000000002
+            },
+            {
+              "treatment": "C1",
+              "value": 22.1
+            },
+            {
+              "treatment": "C2",
+              "value": 1.4000000000000001
+            },
+            {
+              "treatment": "C3",
+              "value": 2.3
+            }
+          ],
+          "normalized": [
+            {
+              "treatment": "C0",
+              "value": 10.628019323671491
+            },
+            {
+              "treatment": "C1",
+              "value": 0
+            },
+            {
+              "treatment": "C2",
+              "value": 100
+            },
+            {
+              "treatment": "C3",
+              "value": 95.65217391304347
+            }
+          ]
+        },
+        {
+          "key": "pathogenLoad",
+          "label": "病原相关属负载",
+          "unit": "%",
+          "direction": "high",
+          "rawValues": [
+            {
+              "treatment": "C0",
+              "value": 5.5
+            },
+            {
+              "treatment": "C1",
+              "value": 7.200000000000001
+            },
+            {
+              "treatment": "C2",
+              "value": 30.7
+            },
+            {
+              "treatment": "C3",
+              "value": 6.7
+            }
+          ],
+          "normalized": [
+            {
+              "treatment": "C0",
+              "value": 0
+            },
+            {
+              "treatment": "C1",
+              "value": 6.74603174603175
+            },
+            {
+              "treatment": "C2",
+              "value": 100
+            },
+            {
+              "treatment": "C3",
+              "value": 4.761904761904763
+            }
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "treatment": "C0",
+          "value": 2.657004830917873
+        },
+        {
+          "treatment": "C1",
+          "value": 25.41080258619523
+        },
+        {
+          "treatment": "C2",
+          "value": 90.99694010709624
+        },
+        {
+          "treatment": "C3",
+          "value": 75.10351966873706
+        }
+      ],
+      "leaveOneOut": [
+        {
+          "excluded": "alkalization",
+          "excludedLabel": "pH 碱化",
+          "scores": [
+            {
+              "treatment": "C0",
+              "value": 3.542673107890497
+            },
+            {
+              "treatment": "C1",
+              "value": 21.20501377689876
+            },
+            {
+              "treatment": "C2",
+              "value": 94.56869009584665
+            },
+            {
+              "treatment": "C3",
+              "value": 66.80469289164941
+            }
+          ]
+        },
+        {
+          "excluded": "fungalLoss",
+          "excludedLabel": "真菌 ASV 丰富度损失",
+          "scores": [
+            {
+              "treatment": "C0",
+              "value": 3.542673107890497
+            },
+            {
+              "treatment": "C1",
+              "value": 14.924733586705466
+            },
+            {
+              "treatment": "C2",
+              "value": 93.42723004694834
+            },
+            {
+              "treatment": "C3",
+              "value": 66.80469289164941
+            }
+          ]
+        },
+        {
+          "excluded": "mortierellaLoss",
+          "excludedLabel": "Mortierella 损失",
+          "scores": [
+            {
+              "treatment": "C0",
+              "value": 0
+            },
+            {
+              "treatment": "C1",
+              "value": 33.88107011492698
+            },
+            {
+              "treatment": "C2",
+              "value": 87.99592014279499
+            },
+            {
+              "treatment": "C3",
+              "value": 68.25396825396825
+            }
+          ]
+        },
+        {
+          "excluded": "pathogenLoad",
+          "excludedLabel": "病原相关属负载",
+          "scores": [
+            {
+              "treatment": "C0",
+              "value": 3.542673107890497
+            },
+            {
+              "treatment": "C1",
+              "value": 31.632392866249727
+            },
+            {
+              "treatment": "C2",
+              "value": 87.99592014279499
+            },
+            {
+              "treatment": "C3",
+              "value": 98.55072463768117
+            }
+          ]
+        }
+      ]
+    },
+    "keyChanges": {
+      "phDeltaC3": 0.7100000000000009,
+      "phRelativeC3": 8.66910866910868,
+      "omPeakC1": 52.53164556962025,
+      "omC3vsC1": -30.082987551867223,
+      "omC3vsC0": 6.645569620253163,
+      "cecC3vsC0": 422.72727272727275,
+      "fungalAsvC3vsC0": -75.69528415961307,
+      "fungalAsvC1vsC0": -43.0471584038694,
+      "bacterialAsvC3vsC0": -5.7768398839356365,
+      "uniqueBacterialC3vsC0": -44.546178343949045,
+      "mortierellaC3vsC0": -88.44221105527639,
+      "mortierellaC3vsC1": -89.59276018099548,
+      "ilyonectriaC3vsC0": 419.99999999999994,
+      "pathogenC2vsC0Multiple": 5.581818181818182,
+      "beneficialPeakC1": 37.1,
+      "beneficialC3": 17.5
+    },
+    "bootstrap": {
+      "phDelta": {
+        "low": 0.645235546808317,
+        "median": 0.7086103602246814,
+        "high": 0.7784008966187835,
+        "draws": 1500,
+        "note": "参数 bootstrap，假设表中 ± 为 SD 且处理均值抽样分布近似正态；仅用于规划参考。"
+      },
+      "omC3VsC0": {
+        "low": 5.039292605679585,
+        "median": 6.638715958734747,
+        "high": 8.19800547658622,
+        "draws": 1500,
+        "note": "参数 bootstrap，假设表中 ± 为 SD 且处理均值抽样分布近似正态；仅用于规划参考。"
+      },
+      "omC3VsC1": {
+        "low": -30.702817551439495,
+        "median": -30.09073920191747,
+        "high": -29.44476499531599,
+        "draws": 1500,
+        "note": "参数 bootstrap，假设表中 ± 为 SD 且处理均值抽样分布近似正态；仅用于规划参考。"
+      },
+      "mortierellaC3VsC0": {
+        "low": -94.82998092453703,
+        "median": -88.75179581578567,
+        "high": 0,
+        "draws": 1500,
+        "note": "参数 bootstrap，假设表中 ± 为 SD 且处理均值抽样分布近似正态；仅用于规划参考。"
+      },
+      "ilyonectriaC3VsC0": {
+        "low": 304.0608537380832,
+        "median": 418.27087724707417,
+        "high": 578.0435454220323,
+        "draws": 1500,
+        "note": "参数 bootstrap，假设表中 ± 为 SD 且处理均值抽样分布近似正态；仅用于规划参考。"
+      },
+      "pathogenC2VsC0": {
+        "low": 280.4370831106084,
+        "median": 455.861500646703,
+        "high": 737.1179940994579,
+        "draws": 1500,
+        "note": "参数 bootstrap，假设表中 ± 为 SD 且处理均值抽样分布近似正态；仅用于规划参考。"
+      }
+    }
+  },
+  "trichoderma": {
+    "site": "江苏南京 · 定向槽 · 2022 · n=4 小区/处理",
+    "nutrientDefinitions": [
+      {
+        "key": "om",
+        "label": "有机质",
+        "unit": "g/kg"
+      },
+      {
+        "key": "tn",
+        "label": "全氮",
+        "unit": "g/kg"
+      },
+      {
+        "key": "ap",
+        "label": "有效磷",
+        "unit": "mg/kg"
+      },
+      {
+        "key": "ak",
+        "label": "速效钾",
+        "unit": "mg/kg"
+      }
+    ],
+    "treatments": [
+      {
+        "treatment": "CK",
+        "strain_label": "不接种对照",
+        "strain_full": "不接种木霉菌剂（CK）",
+        "n": 4,
+        "yield_index": 100,
+        "yield_gain_pct": 0,
+        "yield_significant": false,
+        "ph_mean": 6.26,
+        "ph_sd": 0.12,
+        "om_mean": 21.4,
+        "om_sd": 1.06,
+        "tn_mean": 0.78,
+        "tn_sd": 0.08,
+        "ap_mean": 40.4,
+        "ap_sd": 1.42,
+        "ak_mean": 209.03,
+        "ak_sd": 11.08,
+        "height_gain_pct": 0,
+        "leaf_length_gain_pct": 0,
+        "leaf_width_gain_pct": 0,
+        "nutrients": [
+          {
+            "key": "om",
+            "label": "有机质",
+            "unit": "g/kg",
+            "mean": 21.4,
+            "sd": 1.06,
+            "relativeToCkPct": 0,
+            "hedgesG": null
+          },
+          {
+            "key": "tn",
+            "label": "全氮",
+            "unit": "g/kg",
+            "mean": 0.78,
+            "sd": 0.08,
+            "relativeToCkPct": 0,
+            "hedgesG": null
+          },
+          {
+            "key": "ap",
+            "label": "有效磷",
+            "unit": "mg/kg",
+            "mean": 40.4,
+            "sd": 1.42,
+            "relativeToCkPct": 0,
+            "hedgesG": null
+          },
+          {
+            "key": "ak",
+            "label": "速效钾",
+            "unit": "mg/kg",
+            "mean": 209.03,
+            "sd": 11.08,
+            "relativeToCkPct": 0,
+            "hedgesG": null
+          }
+        ],
+        "fertilityIndex": 100,
+        "growth": {
+          "heightGainPct": 0,
+          "leafLengthGainPct": 0,
+          "leafWidthGainPct": 0
+        }
+      },
+      {
+        "treatment": "T1",
+        "strain_label": "贵州木霉 NJAU4742",
+        "strain_full": "Trichoderma guizhouense NJAU4742",
+        "n": 4,
+        "yield_index": 107.29,
+        "yield_gain_pct": 7.29,
+        "yield_significant": false,
+        "ph_mean": 6.31,
+        "ph_sd": 0.08,
+        "om_mean": 19.6,
+        "om_sd": 3.13,
+        "tn_mean": 1.26,
+        "tn_sd": 0.12,
+        "ap_mean": 53.7,
+        "ap_sd": 4.05,
+        "ak_mean": 207.06,
+        "ak_sd": 6.18,
+        "height_gain_pct": 85.2,
+        "leaf_length_gain_pct": 67.6,
+        "leaf_width_gain_pct": 66.2,
+        "nutrients": [
+          {
+            "key": "om",
+            "label": "有机质",
+            "unit": "g/kg",
+            "mean": 19.6,
+            "sd": 3.13,
+            "relativeToCkPct": -8.411214953271015,
+            "hedgesG": {
+              "g": -0.669835870774487,
+              "se": 0.7266653327777605,
+              "ci95Low": -2.0940999230188977,
+              "ci95High": 0.7544281814699235,
+              "pooledSd": 2.3367177835588104,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "tn",
+            "label": "全氮",
+            "unit": "g/kg",
+            "mean": 1.26,
+            "sd": 0.12,
+            "relativeToCkPct": 61.53846153846153,
+            "hedgesG": {
+              "g": 4.092858472449057,
+              "se": 1.2437717454254325,
+              "ci95Low": 1.65506585141521,
+              "ci95High": 6.530651093482905,
+              "pooledSd": 0.10198039027185571,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ap",
+            "label": "有效磷",
+            "unit": "mg/kg",
+            "mean": 53.7,
+            "sd": 4.05,
+            "relativeToCkPct": 32.920792079207935,
+            "hedgesG": {
+              "g": 3.810982490659422,
+              "se": 1.1864755461057945,
+              "ci95Low": 1.4854904202920647,
+              "ci95High": 6.1364745610267795,
+              "pooledSd": 3.0347075641649557,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ak",
+            "label": "速效钾",
+            "unit": "mg/kg",
+            "mean": 207.06,
+            "sd": 6.18,
+            "relativeToCkPct": -0.9424484523752565,
+            "hedgesG": {
+              "g": -0.19095279555858127,
+              "se": 0.7087164000030106,
+              "ci95Low": -1.580036939564482,
+              "ci95High": 1.1981313484473195,
+              "pooledSd": 8.97103115589284,
+              "correction": 0.8695652173913043
+            }
+          }
+        ],
+        "fertilityIndex": 121.27639755300581,
+        "growth": {
+          "heightGainPct": 85.2,
+          "leafLengthGainPct": 67.6,
+          "leafWidthGainPct": 66.2
+        }
+      },
+      {
+        "treatment": "T2",
+        "strain_label": "桔绿木霉 JS84",
+        "strain_full": "桔绿木霉 JS84",
+        "n": 4,
+        "yield_index": 126.37,
+        "yield_gain_pct": 26.37,
+        "yield_significant": false,
+        "ph_mean": 6,
+        "ph_sd": 0.34,
+        "om_mean": 27.4,
+        "om_sd": 0.91,
+        "tn_mean": 0.88,
+        "tn_sd": 0.19,
+        "ap_mean": 60.5,
+        "ap_sd": 4.86,
+        "ak_mean": 241.07,
+        "ak_sd": 4.81,
+        "height_gain_pct": null,
+        "leaf_length_gain_pct": 73.8,
+        "leaf_width_gain_pct": 49.7,
+        "nutrients": [
+          {
+            "key": "om",
+            "label": "有机质",
+            "unit": "g/kg",
+            "mean": 27.4,
+            "sd": 0.91,
+            "relativeToCkPct": 28.037383177570096,
+            "hedgesG": {
+              "g": 5.2815558522860515,
+              "se": 1.4978074021051788,
+              "ci95Low": 2.345853344159901,
+              "ci95High": 8.217258360412202,
+              "pooledSd": 0.9878512033702241,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "tn",
+            "label": "全氮",
+            "unit": "g/kg",
+            "mean": 0.88,
+            "sd": 0.19,
+            "relativeToCkPct": 12.820512820512816,
+            "hedgesG": {
+              "g": 0.5965168178869871,
+              "se": 0.7226614142365538,
+              "ci95Low": -0.8198995540166585,
+              "ci95High": 2.0129331897906324,
+              "pooledSd": 0.14577379737113252,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ap",
+            "label": "有效磷",
+            "unit": "mg/kg",
+            "mean": 60.5,
+            "sd": 4.86,
+            "relativeToCkPct": 49.75247524752476,
+            "hedgesG": {
+              "g": 4.881891055373013,
+              "se": 1.4105154261060704,
+              "ci95Low": 2.1172808202051154,
+              "ci95High": 7.646501290540911,
+              "pooledSd": 3.5802234567132816,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ak",
+            "label": "速效钾",
+            "unit": "mg/kg",
+            "mean": 241.07,
+            "sd": 4.81,
+            "relativeToCkPct": 15.327943357412806,
+            "hedgesG": {
+              "g": 3.261957498710678,
+              "se": 1.0793622747771836,
+              "ci95Low": 1.146407440147398,
+              "ci95High": 5.377507557273958,
+              "pooledSd": 8.541150390901684,
+              "correction": 0.8695652173913043
+            }
+          }
+        ],
+        "fertilityIndex": 126.48457865075511,
+        "growth": {
+          "heightGainPct": null,
+          "leafLengthGainPct": 73.8,
+          "leafWidthGainPct": 49.7
+        }
+      },
+      {
+        "treatment": "T3",
+        "strain_label": "长枝木霉 MD30",
+        "strain_full": "Trichoderma longibrachiatum MD30",
+        "n": 4,
+        "yield_index": 101.38,
+        "yield_gain_pct": 1.38,
+        "yield_significant": false,
+        "ph_mean": 6.34,
+        "ph_sd": 0.05,
+        "om_mean": 26.1,
+        "om_sd": 2.14,
+        "tn_mean": 1.55,
+        "tn_sd": 0.37,
+        "ap_mean": 67.1,
+        "ap_sd": 3.64,
+        "ak_mean": 250.08,
+        "ak_sd": 13.63,
+        "height_gain_pct": null,
+        "leaf_length_gain_pct": null,
+        "leaf_width_gain_pct": 48.3,
+        "nutrients": [
+          {
+            "key": "om",
+            "label": "有机质",
+            "unit": "g/kg",
+            "mean": 26.1,
+            "sd": 2.14,
+            "relativeToCkPct": 21.96261682242992,
+            "hedgesG": {
+              "g": 2.4202248430651294,
+              "se": 0.9306411865949475,
+              "ci95Low": 0.5961681173390323,
+              "ci95High": 4.2442815687912265,
+              "pooledSd": 1.6886681142249356,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "tn",
+            "label": "全氮",
+            "unit": "g/kg",
+            "mean": 1.55,
+            "sd": 0.37,
+            "relativeToCkPct": 98.71794871794872,
+            "hedgesG": {
+              "g": 2.5014094570902308,
+              "se": 0.9439627002701313,
+              "ci95Low": 0.6512425645607736,
+              "ci95High": 4.3515763496196875,
+              "pooledSd": 0.26767517628648346,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ap",
+            "label": "有效磷",
+            "unit": "mg/kg",
+            "mean": 67.1,
+            "sd": 3.64,
+            "relativeToCkPct": 66.08910891089108,
+            "hedgesG": {
+              "g": 8.403608077170603,
+              "se": 2.2167068580820373,
+              "ci95Low": 4.05886263532981,
+              "ci95High": 12.748353519011395,
+              "pooledSd": 2.76278844647939,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ak",
+            "label": "速效钾",
+            "unit": "mg/kg",
+            "mean": 250.08,
+            "sd": 13.63,
+            "relativeToCkPct": 19.63832942639813,
+            "hedgesG": {
+              "g": 2.873904013210945,
+              "se": 1.0080713106332673,
+              "ci95Low": 0.898084244369741,
+              "ci95High": 4.849723782052148,
+              "pooledSd": 12.420613913973817,
+              "correction": 0.8695652173913043
+            }
+          }
+        ],
+        "fertilityIndex": 151.60200096941696,
+        "growth": {
+          "heightGainPct": null,
+          "leafLengthGainPct": null,
+          "leafWidthGainPct": 48.3
+        }
+      },
+      {
+        "treatment": "T4",
+        "strain_label": "复合菌（3 株联合）",
+        "strain_full": "复合菌 NJAU4742 + JS84 + MD30",
+        "n": 4,
+        "yield_index": 131.77,
+        "yield_gain_pct": 31.77,
+        "yield_significant": true,
+        "ph_mean": 6.32,
+        "ph_sd": 0.04,
+        "om_mean": 28.9,
+        "om_sd": 3.63,
+        "tn_mean": 1.31,
+        "tn_sd": 0.11,
+        "ap_mean": 64.7,
+        "ap_sd": 8.63,
+        "ak_mean": 272,
+        "ak_sd": 2.81,
+        "height_gain_pct": 104.4,
+        "leaf_length_gain_pct": 91.6,
+        "leaf_width_gain_pct": 91,
+        "nutrients": [
+          {
+            "key": "om",
+            "label": "有机质",
+            "unit": "g/kg",
+            "mean": 28.9,
+            "sd": 3.63,
+            "relativeToCkPct": 35.04672897196262,
+            "hedgesG": {
+              "g": 2.4389495092434266,
+              "se": 0.933691420807711,
+              "ci95Low": 0.6089143244603132,
+              "ci95High": 4.26898469402654,
+              "pooledSd": 2.6739951383650644,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "tn",
+            "label": "全氮",
+            "unit": "g/kg",
+            "mean": 1.31,
+            "sd": 0.11,
+            "relativeToCkPct": 67.94871794871796,
+            "hedgesG": {
+              "g": 4.791893561779466,
+              "se": 1.3910931831527205,
+              "ci95Low": 2.0653509228001337,
+              "ci95High": 7.5184362007587975,
+              "pooledSd": 0.09617692030835673,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ap",
+            "label": "有效磷",
+            "unit": "mg/kg",
+            "mean": 64.7,
+            "sd": 8.63,
+            "relativeToCkPct": 60.14851485148516,
+            "hedgesG": {
+              "g": 3.4167384300147865,
+              "se": 1.1088874350880906,
+              "ci95Low": 1.2433190572421289,
+              "ci95High": 5.590157802787444,
+              "pooledSd": 6.184387601048305,
+              "correction": 0.8695652173913043
+            }
+          },
+          {
+            "key": "ak",
+            "label": "速效钾",
+            "unit": "mg/kg",
+            "mean": 272,
+            "sd": 2.81,
+            "relativeToCkPct": 30.124862459933983,
+            "hedgesG": {
+              "g": 6.774470704901296,
+              "se": 1.835304016565884,
+              "ci95Low": 3.177274832432164,
+              "ci95High": 10.37166657737043,
+              "pooledSd": 8.082774894799435,
+              "correction": 0.8695652173913043
+            }
+          }
+        ],
+        "fertilityIndex": 148.31720605802494,
+        "growth": {
+          "heightGainPct": 104.4,
+          "leafLengthGainPct": 91.6,
+          "leafWidthGainPct": 91
+        }
+      }
+    ],
+    "correlation": {
+      "fertilityVsYieldR": 0.3905216954775603,
+      "n": 5,
+      "label": "处理级探索性相关（n=5），仅作假设生成。"
+    },
+    "highlights": {
+      "bestYieldTreatment": "T4",
+      "bestYieldIndex": 131.77,
+      "bestYieldGainPct": 31.77,
+      "bestFertilityTreatment": "T3",
+      "bestFertilityIndex": 151.60200096941696
+    }
+  },
+  "power": {
+    "alpha": 0.05,
+    "simsPerScenario": 1200,
+    "cvLevels": [
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "liftLevels": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+    ],
+    "blockLevels": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "defaultScenario": {
+      "cv": 0.15,
+      "lift": 0.3,
+      "alpha": 0.05,
+      "targetPower": 0.8,
+      "sims": 1200,
+      "year1Lifts": {
+        "vertical": 0,
+        "uTrough": 0.195,
+        "obliqueTrough": 0.3
+      },
+      "year2CellLifts": {
+        "D0M0": 0,
+        "D0M1": 0.15,
+        "D0M2": 0.18,
+        "D1M0": 0.18,
+        "D1M1": 0.435,
+        "D1M2": 0.486
+      },
+      "recommendedBlocks": {
+        "year1": 7,
+        "year2Disinfection": 4,
+        "year2Inoculant": 5,
+        "year2Interaction": null
+      },
+      "note": "模拟假设：商品薯产量基线 100，区组效应 SD=0.5×CV，误差 SD=CV；α=0.05；首年 3 处理 RCBD；次年 2×3 析因 RCBD，D 主效应=0.6×lift、M 主效应=0.5×lift/0.6×lift、最强协同=0.42×lift。"
+    },
+    "year1": [
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 3,
+        "power": 0.1242,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266019,
+        "plots": 9
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 4,
+        "power": 0.1808,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266020,
+        "plots": 12
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 5,
+        "power": 0.2267,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266021,
+        "plots": 15
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 6,
+        "power": 0.2675,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266022,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 7,
+        "power": 0.2858,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266023,
+        "plots": 21
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 8,
+        "power": 0.3592,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266024,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 3,
+        "power": 0.2142,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267569,
+        "plots": 9
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 4,
+        "power": 0.305,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267570,
+        "plots": 12
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 5,
+        "power": 0.3867,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267571,
+        "plots": 15
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 6,
+        "power": 0.5183,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267572,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 7,
+        "power": 0.6067,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267573,
+        "plots": 21
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 8,
+        "power": 0.675,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267574,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 3,
+        "power": 0.3242,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269119,
+        "plots": 9
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 4,
+        "power": 0.5133,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269120,
+        "plots": 12
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 5,
+        "power": 0.6275,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269121,
+        "plots": 15
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 6,
+        "power": 0.7683,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269122,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 7,
+        "power": 0.8575,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269123,
+        "plots": 21
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 8,
+        "power": 0.9042,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269124,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 3,
+        "power": 0.4442,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270669,
+        "plots": 9
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 4,
+        "power": 0.7042,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270670,
+        "plots": 12
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 5,
+        "power": 0.8392,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270671,
+        "plots": 15
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 6,
+        "power": 0.93,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270672,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 7,
+        "power": 0.9692,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270673,
+        "plots": 21
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 8,
+        "power": 0.9908,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270674,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 3,
+        "power": 0.6058,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272219,
+        "plots": 9
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 4,
+        "power": 0.8408,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272220,
+        "plots": 12
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 5,
+        "power": 0.9525,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272221,
+        "plots": 15
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 6,
+        "power": 0.9867,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272222,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 7,
+        "power": 0.9942,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272223,
+        "plots": 21
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 8,
+        "power": 0.9983,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272224,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 3,
+        "power": 0.725,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273769,
+        "plots": 9
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 4,
+        "power": 0.9458,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273770,
+        "plots": 12
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 5,
+        "power": 0.9858,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273771,
+        "plots": 15
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 6,
+        "power": 0.9983,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273772,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 7,
+        "power": 1,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273773,
+        "plots": 21
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 8,
+        "power": 1,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273774,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 3,
+        "power": 0.0808,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266869,
+        "plots": 9
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 4,
+        "power": 0.1025,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266870,
+        "plots": 12
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 5,
+        "power": 0.1283,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266871,
+        "plots": 15
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 6,
+        "power": 0.1283,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266872,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 7,
+        "power": 0.1483,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266873,
+        "plots": 21
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 8,
+        "power": 0.1842,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266874,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 3,
+        "power": 0.1058,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268419,
+        "plots": 9
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 4,
+        "power": 0.1517,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268420,
+        "plots": 12
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 5,
+        "power": 0.2283,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268421,
+        "plots": 15
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 6,
+        "power": 0.2433,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268422,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 7,
+        "power": 0.2975,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268423,
+        "plots": 21
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 8,
+        "power": 0.3458,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268424,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 3,
+        "power": 0.1633,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269969,
+        "plots": 9
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 4,
+        "power": 0.2267,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269970,
+        "plots": 12
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 5,
+        "power": 0.3467,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269971,
+        "plots": 15
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 6,
+        "power": 0.3883,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269972,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 7,
+        "power": 0.4983,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269973,
+        "plots": 21
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 8,
+        "power": 0.5783,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269974,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 3,
+        "power": 0.2433,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271519,
+        "plots": 9
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 4,
+        "power": 0.3692,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271520,
+        "plots": 12
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 5,
+        "power": 0.4592,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271521,
+        "plots": 15
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 6,
+        "power": 0.62,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271522,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 7,
+        "power": 0.7,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271523,
+        "plots": 21
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 8,
+        "power": 0.7467,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271524,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 3,
+        "power": 0.3125,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273069,
+        "plots": 9
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 4,
+        "power": 0.5042,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273070,
+        "plots": 12
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 5,
+        "power": 0.6708,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273071,
+        "plots": 15
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 6,
+        "power": 0.7442,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273072,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 7,
+        "power": 0.8533,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273073,
+        "plots": 21
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 8,
+        "power": 0.9025,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273074,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 3,
+        "power": 0.4108,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274619,
+        "plots": 9
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 4,
+        "power": 0.6375,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274620,
+        "plots": 12
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 5,
+        "power": 0.7867,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274621,
+        "plots": 15
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 6,
+        "power": 0.8967,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274622,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 7,
+        "power": 0.9408,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274623,
+        "plots": 21
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 8,
+        "power": 0.9708,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274624,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 3,
+        "power": 0.0708,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267719,
+        "plots": 9
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 4,
+        "power": 0.0858,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267720,
+        "plots": 12
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 5,
+        "power": 0.0867,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267721,
+        "plots": 15
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 6,
+        "power": 0.0967,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267722,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 7,
+        "power": 0.1208,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267723,
+        "plots": 21
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 8,
+        "power": 0.1317,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267724,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 3,
+        "power": 0.0883,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269269,
+        "plots": 9
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 4,
+        "power": 0.1092,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269270,
+        "plots": 12
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 5,
+        "power": 0.1375,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269271,
+        "plots": 15
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 6,
+        "power": 0.1658,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269272,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 7,
+        "power": 0.195,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269273,
+        "plots": 21
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 8,
+        "power": 0.2317,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269274,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 3,
+        "power": 0.105,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270819,
+        "plots": 9
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 4,
+        "power": 0.1658,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270820,
+        "plots": 12
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 5,
+        "power": 0.21,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270821,
+        "plots": 15
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 6,
+        "power": 0.2575,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270822,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 7,
+        "power": 0.2908,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270823,
+        "plots": 21
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 8,
+        "power": 0.35,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270824,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 3,
+        "power": 0.1475,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272369,
+        "plots": 9
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 4,
+        "power": 0.2025,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272370,
+        "plots": 12
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 5,
+        "power": 0.3008,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272371,
+        "plots": 15
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 6,
+        "power": 0.395,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272372,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 7,
+        "power": 0.4783,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272373,
+        "plots": 21
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 8,
+        "power": 0.5167,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272374,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 3,
+        "power": 0.1917,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273919,
+        "plots": 9
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 4,
+        "power": 0.285,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273920,
+        "plots": 12
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 5,
+        "power": 0.3983,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273921,
+        "plots": 15
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 6,
+        "power": 0.515,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273922,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 7,
+        "power": 0.5892,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273923,
+        "plots": 21
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 8,
+        "power": 0.6808,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273924,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 3,
+        "power": 0.2375,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275469,
+        "plots": 9
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 4,
+        "power": 0.3792,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275470,
+        "plots": 12
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 5,
+        "power": 0.5342,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275471,
+        "plots": 15
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 6,
+        "power": 0.6558,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275472,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 7,
+        "power": 0.725,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275473,
+        "plots": 21
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 8,
+        "power": 0.805,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275474,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 3,
+        "power": 0.0658,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268569,
+        "plots": 9
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 4,
+        "power": 0.06,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268570,
+        "plots": 12
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 5,
+        "power": 0.0742,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268571,
+        "plots": 15
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 6,
+        "power": 0.0875,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268572,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 7,
+        "power": 0.0867,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268573,
+        "plots": 21
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 8,
+        "power": 0.0942,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268574,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 3,
+        "power": 0.0675,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270119,
+        "plots": 9
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 4,
+        "power": 0.0975,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270120,
+        "plots": 12
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 5,
+        "power": 0.1008,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270121,
+        "plots": 15
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 6,
+        "power": 0.1275,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270122,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 7,
+        "power": 0.13,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270123,
+        "plots": 21
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 8,
+        "power": 0.1508,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270124,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 3,
+        "power": 0.0925,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271669,
+        "plots": 9
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 4,
+        "power": 0.1333,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271670,
+        "plots": 12
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 5,
+        "power": 0.1192,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271671,
+        "plots": 15
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 6,
+        "power": 0.2042,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271672,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 7,
+        "power": 0.2192,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271673,
+        "plots": 21
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 8,
+        "power": 0.2208,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271674,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 3,
+        "power": 0.11,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273219,
+        "plots": 9
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 4,
+        "power": 0.1525,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273220,
+        "plots": 12
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 5,
+        "power": 0.2083,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273221,
+        "plots": 15
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 6,
+        "power": 0.2508,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273222,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 7,
+        "power": 0.2942,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273223,
+        "plots": 21
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 8,
+        "power": 0.3775,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273224,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 3,
+        "power": 0.145,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274769,
+        "plots": 9
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 4,
+        "power": 0.2033,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274770,
+        "plots": 12
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 5,
+        "power": 0.2908,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274771,
+        "plots": 15
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 6,
+        "power": 0.3317,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274772,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 7,
+        "power": 0.41,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274773,
+        "plots": 21
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 8,
+        "power": 0.4617,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274774,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 3,
+        "power": 0.1783,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276319,
+        "plots": 9
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 4,
+        "power": 0.2817,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276320,
+        "plots": 12
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 5,
+        "power": 0.3842,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276321,
+        "plots": 15
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 6,
+        "power": 0.4508,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276322,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 7,
+        "power": 0.5367,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276323,
+        "plots": 21
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 8,
+        "power": 0.6442,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276324,
+        "plots": 24
+      }
+    ],
+    "year2": [
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 3,
+        "disinfection": 0.2283,
+        "inoculant": 0.16,
+        "interaction": 0.065,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266020,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 4,
+        "disinfection": 0.325,
+        "inoculant": 0.1917,
+        "interaction": 0.0667,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266021,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 5,
+        "disinfection": 0.425,
+        "inoculant": 0.285,
+        "interaction": 0.0608,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266022,
+        "plots": 30
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 6,
+        "disinfection": 0.5033,
+        "inoculant": 0.3058,
+        "interaction": 0.0792,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266023,
+        "plots": 36
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 7,
+        "disinfection": 0.5992,
+        "inoculant": 0.3758,
+        "interaction": 0.0717,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266024,
+        "plots": 42
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.1,
+        "blocks": 8,
+        "disinfection": 0.6883,
+        "inoculant": 0.45,
+        "interaction": 0.0892,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266025,
+        "plots": 48
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 3,
+        "disinfection": 0.4892,
+        "inoculant": 0.2783,
+        "interaction": 0.0583,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267570,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 4,
+        "disinfection": 0.6275,
+        "inoculant": 0.4158,
+        "interaction": 0.0783,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267571,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 5,
+        "disinfection": 0.7942,
+        "inoculant": 0.5742,
+        "interaction": 0.0958,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267572,
+        "plots": 30
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 6,
+        "disinfection": 0.8808,
+        "inoculant": 0.675,
+        "interaction": 0.1075,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267573,
+        "plots": 36
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 7,
+        "disinfection": 0.925,
+        "inoculant": 0.775,
+        "interaction": 0.11,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267574,
+        "plots": 42
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.15,
+        "blocks": 8,
+        "disinfection": 0.9617,
+        "inoculant": 0.8333,
+        "interaction": 0.1158,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267575,
+        "plots": 48
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 3,
+        "disinfection": 0.7525,
+        "inoculant": 0.48,
+        "interaction": 0.07,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269120,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 4,
+        "disinfection": 0.8933,
+        "inoculant": 0.6858,
+        "interaction": 0.09,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269121,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 5,
+        "disinfection": 0.9633,
+        "inoculant": 0.8275,
+        "interaction": 0.1242,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269122,
+        "plots": 30
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 6,
+        "disinfection": 0.995,
+        "inoculant": 0.8867,
+        "interaction": 0.1408,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269123,
+        "plots": 36
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 7,
+        "disinfection": 0.9958,
+        "inoculant": 0.9442,
+        "interaction": 0.1725,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269124,
+        "plots": 42
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.2,
+        "blocks": 8,
+        "disinfection": 0.9983,
+        "inoculant": 0.9825,
+        "interaction": 0.1725,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269125,
+        "plots": 48
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 3,
+        "disinfection": 0.9008,
+        "inoculant": 0.6925,
+        "interaction": 0.1067,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270670,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 4,
+        "disinfection": 0.9858,
+        "inoculant": 0.8933,
+        "interaction": 0.1433,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270671,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 5,
+        "disinfection": 0.9975,
+        "inoculant": 0.96,
+        "interaction": 0.1617,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270672,
+        "plots": 30
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 6,
+        "disinfection": 0.9992,
+        "inoculant": 0.985,
+        "interaction": 0.2108,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270673,
+        "plots": 36
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 7,
+        "disinfection": 1,
+        "inoculant": 0.9967,
+        "interaction": 0.2058,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270674,
+        "plots": 42
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.25,
+        "blocks": 8,
+        "disinfection": 1,
+        "inoculant": 0.9975,
+        "interaction": 0.2483,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270675,
+        "plots": 48
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 3,
+        "disinfection": 0.9775,
+        "inoculant": 0.85,
+        "interaction": 0.1208,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272220,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 4,
+        "disinfection": 0.9975,
+        "inoculant": 0.97,
+        "interaction": 0.1733,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272221,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 5,
+        "disinfection": 1,
+        "inoculant": 0.9967,
+        "interaction": 0.24,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272222,
+        "plots": 30
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 6,
+        "disinfection": 1,
+        "inoculant": 1,
+        "interaction": 0.2958,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272223,
+        "plots": 36
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 7,
+        "disinfection": 1,
+        "inoculant": 1,
+        "interaction": 0.3092,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272224,
+        "plots": 42
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.3,
+        "blocks": 8,
+        "disinfection": 1,
+        "inoculant": 1,
+        "interaction": 0.3675,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272225,
+        "plots": 48
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 3,
+        "disinfection": 0.9967,
+        "inoculant": 0.9508,
+        "interaction": 0.1575,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273770,
+        "plots": 18
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 4,
+        "disinfection": 1,
+        "inoculant": 0.9967,
+        "interaction": 0.2675,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273771,
+        "plots": 24
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 5,
+        "disinfection": 1,
+        "inoculant": 1,
+        "interaction": 0.2925,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273772,
+        "plots": 30
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 6,
+        "disinfection": 1,
+        "inoculant": 1,
+        "interaction": 0.3667,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273773,
+        "plots": 36
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 7,
+        "disinfection": 1,
+        "inoculant": 1,
+        "interaction": 0.4,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273774,
+        "plots": 42
+      },
+      {
+        "cv": 0.1,
+        "lift": 0.35,
+        "blocks": 8,
+        "disinfection": 1,
+        "inoculant": 1,
+        "interaction": 0.4933,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273775,
+        "plots": 48
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 3,
+        "disinfection": 0.1208,
+        "inoculant": 0.0975,
+        "interaction": 0.0608,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266870,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 4,
+        "disinfection": 0.1608,
+        "inoculant": 0.11,
+        "interaction": 0.0542,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266871,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 5,
+        "disinfection": 0.205,
+        "inoculant": 0.135,
+        "interaction": 0.0642,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266872,
+        "plots": 30
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 6,
+        "disinfection": 0.2433,
+        "inoculant": 0.15,
+        "interaction": 0.05,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266873,
+        "plots": 36
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 7,
+        "disinfection": 0.3075,
+        "inoculant": 0.1617,
+        "interaction": 0.05,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266874,
+        "plots": 42
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.1,
+        "blocks": 8,
+        "disinfection": 0.335,
+        "inoculant": 0.2125,
+        "interaction": 0.0583,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20266875,
+        "plots": 48
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 3,
+        "disinfection": 0.2267,
+        "inoculant": 0.1325,
+        "interaction": 0.0658,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268420,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 4,
+        "disinfection": 0.3258,
+        "inoculant": 0.1958,
+        "interaction": 0.0608,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268421,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 5,
+        "disinfection": 0.44,
+        "inoculant": 0.2533,
+        "interaction": 0.0875,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268422,
+        "plots": 30
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 6,
+        "disinfection": 0.5117,
+        "inoculant": 0.305,
+        "interaction": 0.0542,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268423,
+        "plots": 36
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 7,
+        "disinfection": 0.5942,
+        "inoculant": 0.3892,
+        "interaction": 0.0725,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268424,
+        "plots": 42
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.15,
+        "blocks": 8,
+        "disinfection": 0.6675,
+        "inoculant": 0.4367,
+        "interaction": 0.0867,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268425,
+        "plots": 48
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 3,
+        "disinfection": 0.3583,
+        "inoculant": 0.2083,
+        "interaction": 0.0625,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269970,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 4,
+        "disinfection": 0.5392,
+        "inoculant": 0.325,
+        "interaction": 0.0608,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269971,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 5,
+        "disinfection": 0.6875,
+        "inoculant": 0.4425,
+        "interaction": 0.0925,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269972,
+        "plots": 30
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 6,
+        "disinfection": 0.78,
+        "inoculant": 0.5392,
+        "interaction": 0.0767,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269973,
+        "plots": 36
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 7,
+        "disinfection": 0.85,
+        "inoculant": 0.6408,
+        "interaction": 0.0983,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269974,
+        "plots": 42
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.2,
+        "blocks": 8,
+        "disinfection": 0.9183,
+        "inoculant": 0.7233,
+        "interaction": 0.0917,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269975,
+        "plots": 48
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 3,
+        "disinfection": 0.5625,
+        "inoculant": 0.3683,
+        "interaction": 0.0858,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271520,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 4,
+        "disinfection": 0.7575,
+        "inoculant": 0.5258,
+        "interaction": 0.1008,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271521,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 5,
+        "disinfection": 0.8583,
+        "inoculant": 0.6575,
+        "interaction": 0.0933,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271522,
+        "plots": 30
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 6,
+        "disinfection": 0.9567,
+        "inoculant": 0.7733,
+        "interaction": 0.12,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271523,
+        "plots": 36
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 7,
+        "disinfection": 0.9667,
+        "inoculant": 0.8483,
+        "interaction": 0.1167,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271524,
+        "plots": 42
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.25,
+        "blocks": 8,
+        "disinfection": 0.9892,
+        "inoculant": 0.8933,
+        "interaction": 0.1592,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271525,
+        "plots": 48
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 3,
+        "disinfection": 0.7267,
+        "inoculant": 0.4983,
+        "interaction": 0.0817,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273070,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 4,
+        "disinfection": 0.885,
+        "inoculant": 0.6867,
+        "interaction": 0.09,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273071,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 5,
+        "disinfection": 0.965,
+        "inoculant": 0.8217,
+        "interaction": 0.1067,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273072,
+        "plots": 30
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 6,
+        "disinfection": 0.995,
+        "inoculant": 0.8942,
+        "interaction": 0.14,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273073,
+        "plots": 36
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 7,
+        "disinfection": 0.9975,
+        "inoculant": 0.9608,
+        "interaction": 0.175,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273074,
+        "plots": 42
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.3,
+        "blocks": 8,
+        "disinfection": 1,
+        "inoculant": 0.9767,
+        "interaction": 0.1692,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273075,
+        "plots": 48
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 3,
+        "disinfection": 0.8417,
+        "inoculant": 0.6325,
+        "interaction": 0.0967,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274620,
+        "plots": 18
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 4,
+        "disinfection": 0.9692,
+        "inoculant": 0.8342,
+        "interaction": 0.1017,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274621,
+        "plots": 24
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 5,
+        "disinfection": 0.9917,
+        "inoculant": 0.9333,
+        "interaction": 0.1433,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274622,
+        "plots": 30
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 6,
+        "disinfection": 0.9992,
+        "inoculant": 0.9708,
+        "interaction": 0.1692,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274623,
+        "plots": 36
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 7,
+        "disinfection": 1,
+        "inoculant": 0.9967,
+        "interaction": 0.2167,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274624,
+        "plots": 42
+      },
+      {
+        "cv": 0.15,
+        "lift": 0.35,
+        "blocks": 8,
+        "disinfection": 1,
+        "inoculant": 0.9983,
+        "interaction": 0.22,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274625,
+        "plots": 48
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 3,
+        "disinfection": 0.09,
+        "inoculant": 0.0708,
+        "interaction": 0.0525,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267720,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 4,
+        "disinfection": 0.1133,
+        "inoculant": 0.0858,
+        "interaction": 0.045,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267721,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 5,
+        "disinfection": 0.1258,
+        "inoculant": 0.0992,
+        "interaction": 0.055,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267722,
+        "plots": 30
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 6,
+        "disinfection": 0.1617,
+        "inoculant": 0.1142,
+        "interaction": 0.0592,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267723,
+        "plots": 36
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 7,
+        "disinfection": 0.1817,
+        "inoculant": 0.1267,
+        "interaction": 0.0517,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267724,
+        "plots": 42
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.1,
+        "blocks": 8,
+        "disinfection": 0.195,
+        "inoculant": 0.1325,
+        "interaction": 0.055,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20267725,
+        "plots": 48
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 3,
+        "disinfection": 0.1383,
+        "inoculant": 0.1,
+        "interaction": 0.0467,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269270,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 4,
+        "disinfection": 0.1775,
+        "inoculant": 0.1292,
+        "interaction": 0.0458,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269271,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 5,
+        "disinfection": 0.2475,
+        "inoculant": 0.1542,
+        "interaction": 0.0575,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269272,
+        "plots": 30
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 6,
+        "disinfection": 0.29,
+        "inoculant": 0.1833,
+        "interaction": 0.0558,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269273,
+        "plots": 36
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 7,
+        "disinfection": 0.3583,
+        "inoculant": 0.2358,
+        "interaction": 0.0658,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269274,
+        "plots": 42
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.15,
+        "blocks": 8,
+        "disinfection": 0.4067,
+        "inoculant": 0.2708,
+        "interaction": 0.0608,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20269275,
+        "plots": 48
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 3,
+        "disinfection": 0.2158,
+        "inoculant": 0.1433,
+        "interaction": 0.0525,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270820,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 4,
+        "disinfection": 0.2958,
+        "inoculant": 0.1875,
+        "interaction": 0.0575,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270821,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 5,
+        "disinfection": 0.4317,
+        "inoculant": 0.2708,
+        "interaction": 0.065,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270822,
+        "plots": 30
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 6,
+        "disinfection": 0.5225,
+        "inoculant": 0.3058,
+        "interaction": 0.065,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270823,
+        "plots": 36
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 7,
+        "disinfection": 0.6075,
+        "inoculant": 0.4158,
+        "interaction": 0.0783,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270824,
+        "plots": 42
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.2,
+        "blocks": 8,
+        "disinfection": 0.6633,
+        "inoculant": 0.4492,
+        "interaction": 0.0858,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270825,
+        "plots": 48
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 3,
+        "disinfection": 0.35,
+        "inoculant": 0.1958,
+        "interaction": 0.0633,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272370,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 4,
+        "disinfection": 0.4842,
+        "inoculant": 0.2967,
+        "interaction": 0.0683,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272371,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 5,
+        "disinfection": 0.5842,
+        "inoculant": 0.3842,
+        "interaction": 0.0667,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272372,
+        "plots": 30
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 6,
+        "disinfection": 0.7283,
+        "inoculant": 0.4967,
+        "interaction": 0.07,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272373,
+        "plots": 36
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 7,
+        "disinfection": 0.805,
+        "inoculant": 0.5825,
+        "interaction": 0.085,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272374,
+        "plots": 42
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.25,
+        "blocks": 8,
+        "disinfection": 0.8775,
+        "inoculant": 0.6667,
+        "interaction": 0.1025,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20272375,
+        "plots": 48
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 3,
+        "disinfection": 0.4742,
+        "inoculant": 0.3008,
+        "interaction": 0.0708,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273920,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 4,
+        "disinfection": 0.675,
+        "inoculant": 0.4158,
+        "interaction": 0.0808,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273921,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 5,
+        "disinfection": 0.7758,
+        "inoculant": 0.5467,
+        "interaction": 0.08,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273922,
+        "plots": 30
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 6,
+        "disinfection": 0.8867,
+        "inoculant": 0.6658,
+        "interaction": 0.0983,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273923,
+        "plots": 36
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 7,
+        "disinfection": 0.9442,
+        "inoculant": 0.7508,
+        "interaction": 0.1208,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273924,
+        "plots": 42
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.3,
+        "blocks": 8,
+        "disinfection": 0.9658,
+        "inoculant": 0.8292,
+        "interaction": 0.1267,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273925,
+        "plots": 48
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 3,
+        "disinfection": 0.6083,
+        "inoculant": 0.38,
+        "interaction": 0.0833,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275470,
+        "plots": 18
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 4,
+        "disinfection": 0.81,
+        "inoculant": 0.5575,
+        "interaction": 0.1008,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275471,
+        "plots": 24
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 5,
+        "disinfection": 0.9008,
+        "inoculant": 0.7,
+        "interaction": 0.1083,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275472,
+        "plots": 30
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 6,
+        "disinfection": 0.9567,
+        "inoculant": 0.8217,
+        "interaction": 0.105,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275473,
+        "plots": 36
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 7,
+        "disinfection": 0.985,
+        "inoculant": 0.8892,
+        "interaction": 0.1108,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275474,
+        "plots": 42
+      },
+      {
+        "cv": 0.2,
+        "lift": 0.35,
+        "blocks": 8,
+        "disinfection": 0.9933,
+        "inoculant": 0.9208,
+        "interaction": 0.155,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20275475,
+        "plots": 48
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 3,
+        "disinfection": 0.0717,
+        "inoculant": 0.0667,
+        "interaction": 0.0542,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268570,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 4,
+        "disinfection": 0.0783,
+        "inoculant": 0.0692,
+        "interaction": 0.0467,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268571,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 5,
+        "disinfection": 0.1,
+        "inoculant": 0.07,
+        "interaction": 0.0533,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268572,
+        "plots": 30
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 6,
+        "disinfection": 0.1042,
+        "inoculant": 0.0825,
+        "interaction": 0.045,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268573,
+        "plots": 36
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 7,
+        "disinfection": 0.1067,
+        "inoculant": 0.0933,
+        "interaction": 0.0417,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268574,
+        "plots": 42
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.1,
+        "blocks": 8,
+        "disinfection": 0.1575,
+        "inoculant": 0.0967,
+        "interaction": 0.0675,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20268575,
+        "plots": 48
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 3,
+        "disinfection": 0.12,
+        "inoculant": 0.0808,
+        "interaction": 0.0617,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270120,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 4,
+        "disinfection": 0.1417,
+        "inoculant": 0.1133,
+        "interaction": 0.055,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270121,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 5,
+        "disinfection": 0.1883,
+        "inoculant": 0.12,
+        "interaction": 0.0642,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270122,
+        "plots": 30
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 6,
+        "disinfection": 0.215,
+        "inoculant": 0.1458,
+        "interaction": 0.0692,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270123,
+        "plots": 36
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 7,
+        "disinfection": 0.2508,
+        "inoculant": 0.1567,
+        "interaction": 0.0608,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270124,
+        "plots": 42
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.15,
+        "blocks": 8,
+        "disinfection": 0.2767,
+        "inoculant": 0.1683,
+        "interaction": 0.0642,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20270125,
+        "plots": 48
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 3,
+        "disinfection": 0.1533,
+        "inoculant": 0.0892,
+        "interaction": 0.0517,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271670,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 4,
+        "disinfection": 0.2117,
+        "inoculant": 0.1183,
+        "interaction": 0.0608,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271671,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 5,
+        "disinfection": 0.2875,
+        "inoculant": 0.1833,
+        "interaction": 0.065,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271672,
+        "plots": 30
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 6,
+        "disinfection": 0.3575,
+        "inoculant": 0.2092,
+        "interaction": 0.0725,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271673,
+        "plots": 36
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 7,
+        "disinfection": 0.4075,
+        "inoculant": 0.2475,
+        "interaction": 0.0633,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271674,
+        "plots": 42
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.2,
+        "blocks": 8,
+        "disinfection": 0.4725,
+        "inoculant": 0.2858,
+        "interaction": 0.0658,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20271675,
+        "plots": 48
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 3,
+        "disinfection": 0.2125,
+        "inoculant": 0.1283,
+        "interaction": 0.0508,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273220,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 4,
+        "disinfection": 0.345,
+        "inoculant": 0.1942,
+        "interaction": 0.0517,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273221,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 5,
+        "disinfection": 0.4358,
+        "inoculant": 0.27,
+        "interaction": 0.0633,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273222,
+        "plots": 30
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 6,
+        "disinfection": 0.5233,
+        "inoculant": 0.3075,
+        "interaction": 0.0667,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273223,
+        "plots": 36
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 7,
+        "disinfection": 0.575,
+        "inoculant": 0.3783,
+        "interaction": 0.075,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273224,
+        "plots": 42
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.25,
+        "blocks": 8,
+        "disinfection": 0.6567,
+        "inoculant": 0.4408,
+        "interaction": 0.0775,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20273225,
+        "plots": 48
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 3,
+        "disinfection": 0.3258,
+        "inoculant": 0.205,
+        "interaction": 0.0667,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274770,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 4,
+        "disinfection": 0.4517,
+        "inoculant": 0.2817,
+        "interaction": 0.0742,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274771,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 5,
+        "disinfection": 0.5692,
+        "inoculant": 0.3475,
+        "interaction": 0.0683,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274772,
+        "plots": 30
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 6,
+        "disinfection": 0.67,
+        "inoculant": 0.4333,
+        "interaction": 0.0875,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274773,
+        "plots": 36
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 7,
+        "disinfection": 0.7858,
+        "inoculant": 0.5492,
+        "interaction": 0.1008,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274774,
+        "plots": 42
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.3,
+        "blocks": 8,
+        "disinfection": 0.8433,
+        "inoculant": 0.635,
+        "interaction": 0.0908,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20274775,
+        "plots": 48
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 3,
+        "disinfection": 0.4142,
+        "inoculant": 0.2567,
+        "interaction": 0.0692,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276320,
+        "plots": 18
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 4,
+        "disinfection": 0.5792,
+        "inoculant": 0.385,
+        "interaction": 0.0725,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276321,
+        "plots": 24
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 5,
+        "disinfection": 0.72,
+        "inoculant": 0.4617,
+        "interaction": 0.075,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276322,
+        "plots": 30
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 6,
+        "disinfection": 0.8333,
+        "inoculant": 0.6092,
+        "interaction": 0.1008,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276323,
+        "plots": 36
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 7,
+        "disinfection": 0.9067,
+        "inoculant": 0.6858,
+        "interaction": 0.0942,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276324,
+        "plots": 42
+      },
+      {
+        "cv": 0.25,
+        "lift": 0.35,
+        "blocks": 8,
+        "disinfection": 0.9425,
+        "inoculant": 0.765,
+        "interaction": 0.1158,
+        "sims": 1200,
+        "alpha": 0.05,
+        "seed": 20276325,
+        "plots": 48
+      }
+    ]
+  },
+  "layouts": {
+    "year1": {
+      "seed": 20261216,
+      "design": "3 处理 × 4 区组 RCBD（12 小区）",
+      "labels": {
+        "V": "垂直打孔（CK）",
+        "U": "U 型槽 / 优型槽",
+        "S": "斜槽 / 定向槽"
+      },
+      "layout": [
+        {
+          "block": "B01",
+          "position": 1,
+          "plotId": "B01-1",
+          "treatment": "V"
+        },
+        {
+          "block": "B01",
+          "position": 2,
+          "plotId": "B01-2",
+          "treatment": "S"
+        },
+        {
+          "block": "B01",
+          "position": 3,
+          "plotId": "B01-3",
+          "treatment": "U"
+        },
+        {
+          "block": "B02",
+          "position": 1,
+          "plotId": "B02-1",
+          "treatment": "U"
+        },
+        {
+          "block": "B02",
+          "position": 2,
+          "plotId": "B02-2",
+          "treatment": "S"
+        },
+        {
+          "block": "B02",
+          "position": 3,
+          "plotId": "B02-3",
+          "treatment": "V"
+        },
+        {
+          "block": "B03",
+          "position": 1,
+          "plotId": "B03-1",
+          "treatment": "U"
+        },
+        {
+          "block": "B03",
+          "position": 2,
+          "plotId": "B03-2",
+          "treatment": "S"
+        },
+        {
+          "block": "B03",
+          "position": 3,
+          "plotId": "B03-3",
+          "treatment": "V"
+        },
+        {
+          "block": "B04",
+          "position": 1,
+          "plotId": "B04-1",
+          "treatment": "S"
+        },
+        {
+          "block": "B04",
+          "position": 2,
+          "plotId": "B04-2",
+          "treatment": "V"
+        },
+        {
+          "block": "B04",
+          "position": 3,
+          "plotId": "B04-3",
+          "treatment": "U"
+        }
+      ]
+    },
+    "year2": {
+      "seed": 20261217,
+      "design": "2×3 析因 RCBD（4 区组 × 6 组合 = 24 小区）",
+      "labels": {
+        "D0": "不消杀",
+        "D1": "合规靶向消杀",
+        "M0": "不接种",
+        "M1": "复合木霉候选",
+        "M2": "芽孢杆菌 + 木霉"
+      },
+      "layout": [
+        {
+          "block": "B01",
+          "position": 1,
+          "plotId": "B01-1",
+          "disinfection": "D1",
+          "inoculant": "M2",
+          "cell": "D1×M2"
+        },
+        {
+          "block": "B01",
+          "position": 2,
+          "plotId": "B01-2",
+          "disinfection": "D1",
+          "inoculant": "M0",
+          "cell": "D1×M0"
+        },
+        {
+          "block": "B01",
+          "position": 3,
+          "plotId": "B01-3",
+          "disinfection": "D1",
+          "inoculant": "M1",
+          "cell": "D1×M1"
+        },
+        {
+          "block": "B01",
+          "position": 4,
+          "plotId": "B01-4",
+          "disinfection": "D0",
+          "inoculant": "M2",
+          "cell": "D0×M2"
+        },
+        {
+          "block": "B01",
+          "position": 5,
+          "plotId": "B01-5",
+          "disinfection": "D0",
+          "inoculant": "M0",
+          "cell": "D0×M0"
+        },
+        {
+          "block": "B01",
+          "position": 6,
+          "plotId": "B01-6",
+          "disinfection": "D0",
+          "inoculant": "M1",
+          "cell": "D0×M1"
+        },
+        {
+          "block": "B02",
+          "position": 1,
+          "plotId": "B02-1",
+          "disinfection": "D0",
+          "inoculant": "M2",
+          "cell": "D0×M2"
+        },
+        {
+          "block": "B02",
+          "position": 2,
+          "plotId": "B02-2",
+          "disinfection": "D1",
+          "inoculant": "M1",
+          "cell": "D1×M1"
+        },
+        {
+          "block": "B02",
+          "position": 3,
+          "plotId": "B02-3",
+          "disinfection": "D0",
+          "inoculant": "M0",
+          "cell": "D0×M0"
+        },
+        {
+          "block": "B02",
+          "position": 4,
+          "plotId": "B02-4",
+          "disinfection": "D1",
+          "inoculant": "M0",
+          "cell": "D1×M0"
+        },
+        {
+          "block": "B02",
+          "position": 5,
+          "plotId": "B02-5",
+          "disinfection": "D1",
+          "inoculant": "M2",
+          "cell": "D1×M2"
+        },
+        {
+          "block": "B02",
+          "position": 6,
+          "plotId": "B02-6",
+          "disinfection": "D0",
+          "inoculant": "M1",
+          "cell": "D0×M1"
+        },
+        {
+          "block": "B03",
+          "position": 1,
+          "plotId": "B03-1",
+          "disinfection": "D1",
+          "inoculant": "M1",
+          "cell": "D1×M1"
+        },
+        {
+          "block": "B03",
+          "position": 2,
+          "plotId": "B03-2",
+          "disinfection": "D1",
+          "inoculant": "M2",
+          "cell": "D1×M2"
+        },
+        {
+          "block": "B03",
+          "position": 3,
+          "plotId": "B03-3",
+          "disinfection": "D1",
+          "inoculant": "M0",
+          "cell": "D1×M0"
+        },
+        {
+          "block": "B03",
+          "position": 4,
+          "plotId": "B03-4",
+          "disinfection": "D0",
+          "inoculant": "M0",
+          "cell": "D0×M0"
+        },
+        {
+          "block": "B03",
+          "position": 5,
+          "plotId": "B03-5",
+          "disinfection": "D0",
+          "inoculant": "M1",
+          "cell": "D0×M1"
+        },
+        {
+          "block": "B03",
+          "position": 6,
+          "plotId": "B03-6",
+          "disinfection": "D0",
+          "inoculant": "M2",
+          "cell": "D0×M2"
+        },
+        {
+          "block": "B04",
+          "position": 1,
+          "plotId": "B04-1",
+          "disinfection": "D0",
+          "inoculant": "M2",
+          "cell": "D0×M2"
+        },
+        {
+          "block": "B04",
+          "position": 2,
+          "plotId": "B04-2",
+          "disinfection": "D0",
+          "inoculant": "M1",
+          "cell": "D0×M1"
+        },
+        {
+          "block": "B04",
+          "position": 3,
+          "plotId": "B04-3",
+          "disinfection": "D0",
+          "inoculant": "M0",
+          "cell": "D0×M0"
+        },
+        {
+          "block": "B04",
+          "position": 4,
+          "plotId": "B04-4",
+          "disinfection": "D1",
+          "inoculant": "M1",
+          "cell": "D1×M1"
+        },
+        {
+          "block": "B04",
+          "position": 5,
+          "plotId": "B04-5",
+          "disinfection": "D1",
+          "inoculant": "M2",
+          "cell": "D1×M2"
+        },
+        {
+          "block": "B04",
+          "position": 6,
+          "plotId": "B04-6",
+          "disinfection": "D1",
+          "inoculant": "M0",
+          "cell": "D1×M0"
+        }
+      ]
+    }
+  },
+  "quality": {
+    "status": "pass",
+    "checks": [
+      {
+        "id": "Q1",
+        "name": "连作梯度表结构",
+        "status": "pass",
+        "detail": "4 个处理 × 3 个复合样，C0 为未种植对照，数值范围与主键检查通过。"
+      },
+      {
+        "id": "Q2",
+        "name": "真菌属长表完整性",
+        "status": "pass",
+        "detail": "56 行 = 14 个属 × 4 个处理；分组仅使用 3 个预定义 guild。"
+      },
+      {
+        "id": "Q3",
+        "name": "木霉试验表结构",
+        "status": "pass",
+        "detail": "5 个处理（CK + 4 接种处理），每处理 n=4；只有 T4 的 yield_significant 为 true，与论文正文一致。"
+      },
+      {
+        "id": "Q4",
+        "name": "统计函数自检",
+        "status": "pass",
+        "detail": "F 分布生存函数与 t 双尾 p 值对照数值临界值通过。"
+      },
+      {
+        "id": "Q5",
+        "name": "功效模拟网格",
+        "status": "pass",
+        "detail": "首年 144 个情景 + 次年 144 个情景，每个情景 1200 次 Monte Carlo，共 345,600 次；固定种子可重现。"
+      },
+      {
+        "id": "Q6",
+        "name": "随机化布局平衡性",
+        "status": "pass",
+        "detail": "首年 12 个小区、次年 24 个小区全部生成；每个区组内处理完整且无重复。"
+      },
+      {
+        "id": "N1",
+        "name": "离散度定义提示",
+        "status": "note",
+        "detail": "两篇论文可检索表格未明确 ± 为 SD 或 SE；Hedges’ g 与参数 bootstrap 均按 SD 假设执行，并在输出中标注。"
+      },
+      {
+        "id": "N2",
+        "name": "标准适用区域提示",
+        "status": "note",
+        "detail": "NY/T 4796—2025 适用于河北、山西、河南、山东等地沙质壤土，未列湖北；不能替代襄阳本地植保与合规审查。"
+      },
+      {
+        "id": "N3",
+        "name": "数据身份提示",
+        "status": "note",
+        "detail": "本分析全部来自公开文献与模拟规划，不含襄阳本地实测数据；本地结论须待真实小区数据导入后生成。"
+      }
+    ]
+  }
+}

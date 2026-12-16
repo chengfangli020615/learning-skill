@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "mode": "schema-only",
+  "files": [
+    {
+      "fileName": "field_observations.csv",
+      "columns": 17,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "fileName": "soil_lab.csv",
+      "columns": 17,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "fileName": "microbiome_alpha.csv",
+      "columns": 11,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "fileName": "microbiome_taxa.csv",
+      "columns": 12,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "issues": []
+}

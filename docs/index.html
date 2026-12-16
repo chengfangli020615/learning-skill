@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18271f">
+  <title>让山药地不再等六到七年｜襄阳山药连作障碍 AI4S 研究工作流</title>
+  <meta name="description" content="面向襄阳山药连作障碍的真实科研数据分析与可视化：复现公开论文证据，规划 U 型槽与土壤消杀×菌肥试验，并开源可复用 SKILL 与数据工作流。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="nav-wrap container">
+      <a class="brand" href="#top" aria-label="山药连作障碍研究工作流首页">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="12" fill="currentColor"/>
+          <path d="M22 35c-6-5-10-10-10-16 0-5 3.5-8 8-8 1.5-2.8 4.8-3.4 7.5-1.4 3.5 2.8 4 7.5 2.7 12.2C28.7 26.8 25.5 31.7 22 35Z" fill="#d89b3d"/>
+          <path d="M12 26c5.5 2 15 2 21-1.5" fill="none" stroke="#b44d2f" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>山药连作障碍</strong><small>AI4S 研究工作流 · 襄阳</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span><span class="sr-only">打开导航菜单</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="章节导航">
+        <a href="#evidence">连作证据</a><a href="#trichoderma">木霉试验</a><a href="#roadmap">试验路线</a><a href="#design">随机布局</a><a href="#power">功效规划</a><a href="#workflow">SKILL</a><a href="#sources">来源</a>
+      </nav>
+      <a class="qc-pill" id="qc-pill" href="#workflow" aria-label="质量检查状态"><span class="qc-dot"></span><span id="qc-text">QC 检查中</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span>AI4S · 真实科研需求 · 襄阳山药</p>
+            <h1 id="hero-title">让山药地，<br><span class="accent">不再等六到七年。</span></h1>
+            <p class="lead">从垂直打孔到 U 型槽，再到土壤消杀与微生态重建——把襄阳山药连作障碍的试验设想，沉淀为一条可复现、可审计、可落地的数据工作流。</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="#evidence">查看证据链 <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#design">生成试验布局</a></div>
+            <div class="identity-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7.2v5.3c0 4.4 3.4 7.1 8.5 8.5 5.1-1.4 8.5-4.1 8.5-8.5V7.2L12 3Zm0 5.3v5.1m0 3.2h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>数据身份先说清：</strong>本页是公开论文数据复现 + 本地试验设计与模拟规划，<b>不含襄阳本地实测结果</b>；本地结论由 2027 年起采集的小区数据检验。</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <figure class="soil-figure">
+              <svg viewBox="0 0 660 560" role="img" aria-labelledby="soil-title soil-desc">
+                <title id="soil-title">垂直打孔与 U 型槽山药栽培剖面示意</title>
+                <desc id="soil-desc">左侧为传统垂直深孔，山药块茎深入土层；右侧为表层 U 型槽或斜槽，块茎在浅层定向生长，便于表层土壤消杀和收获。</desc>
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9f4e8"/><stop offset="1" stop-color="#efe4d0"/></linearGradient>
+                  <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a56f47"/><stop offset=".45" stop-color="#7c5036"/><stop offset="1" stop-color="#4c3326"/></linearGradient>
+                  <linearGradient id="troughGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e1c9a2"/><stop offset="1" stop-color="#c5a577"/></linearGradient>
+                  <linearGradient id="yamGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ad59"/><stop offset="1" stop-color="#b86d2d"/></linearGradient>
+                  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2e2116" flood-opacity=".18"/></filter>
+                  <pattern id="soilDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r="1.4" fill="#f3d4b0" opacity=".22"/><circle cx="19" cy="18" r="1" fill="#2d1c13" opacity=".28"/><circle cx="11" cy="23" r=".9" fill="#f3d4b0" opacity=".15"/></pattern>
+                </defs>
+                <rect x="24" y="22" width="612" height="512" rx="34" fill="url(#skyGrad)" filter="url(#softShadow)"/>
+                <circle cx="544" cy="82" r="36" fill="#e6b457" opacity=".85"/>
+                <circle cx="544" cy="82" r="52" fill="none" stroke="#d99a3d" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 8"/>
+                <path d="M24 158c104-28 184-14 274-2 104 14 212-20 338 2v376H24V158Z" fill="url(#soilGrad)"/>
+                <path d="M24 158c104-28 184-14 274-2 104 14 212-20 338 2v376H24V158Z" fill="url(#soilDots)"/>
+                <path d="M24 160c98-24 188-10 281 1 106 12 212-16 331 0" fill="none" stroke="#748b51" stroke-width="12" stroke-linecap="round"/>
+                <path d="M24 158c95-22 183-10 277 1 111 12 215-14 335 1" fill="none" stroke="#a8b871" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+
+                <g>
+                  <rect x="52" y="90" width="250" height="36" rx="18" fill="#18271f"/>
+                  <text x="177" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#fffdf8">传统垂直打孔</text>
+                  <text x="177" y="145" text-anchor="middle" font-size="12.5" fill="#68776c">深孔栽培 · 连作障碍重</text>
+                  <path d="M146 164c2 74 2 152-1 226 0 10 8 18 18 18h13c10 0 18-8 18-18-3-74-3-152 1-226-7 5-42 5-49 0Z" fill="#33241c" opacity=".78"/>
+                  <path d="M160 178c-2 68-2 138 1 207 1 6 5 10 11 10h5c6 0 10-4 11-10 3-69 3-139 1-207-8 3-21 3-29 0Z" fill="#d7a14e"/>
+                  <path d="M164 196c18 10 25 34 21 68-4 35-12 74-13 116" fill="none" stroke="#a76025" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+                  <path d="M172 166c-2-28-2-44 2-62m-2 21c-13-11-22-13-31-11m31 27c11-11 20-15 30-16m-29 4c-2-17-1-29 2-38" fill="none" stroke="#6e8d55" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M112 310c21-14 38-6 50 8m-56 53c26-13 52-8 76 7m-75 33c24-12 44-6 60 4" fill="none" stroke="#d99272" stroke-width="2" opacity=".5"/>
+                  <g class="microbe microbe-bad"><circle cx="112" cy="302" r="5"/><circle cx="141" cy="328" r="4"/><circle cx="119" cy="374" r="3.5"/><circle cx="214" cy="353" r="5"/><circle cx="231" cy="396" r="3.5"/><circle cx="98" cy="407" r="4"/></g>
+                  <g class="microbe microbe-good"><circle cx="92" cy="339" r="3.5"/><circle cx="229" cy="310" r="3.5"/><circle cx="236" cy="443" r="4"/><circle cx="88" cy="440" r="3"/></g>
+                  <rect x="78" y="470" width="194" height="42" rx="13" fill="#fffdf8" fill-opacity=".9"/>
+                  <text x="175" y="489" text-anchor="middle" font-size="12" font-weight="700" fill="#8f3721">休耕 6–7 年</text>
+                  <text x="175" y="504" text-anchor="middle" font-size="10.5" fill="#68776c">土地周转率低 · 深层土难处理</text>
+                </g>
+                <line x1="330" y1="86" x2="330" y2="486" stroke="#18271f" stroke-opacity=".12" stroke-dasharray="4 8"/>
+                <g>
+                  <rect x="360" y="90" width="250" height="36" rx="18" fill="#b44d2f"/>
+                  <text x="485" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#fffdf8">U 型槽 / 斜槽</text>
+                  <text x="485" y="145" text-anchor="middle" font-size="12.5" fill="#68776c">表层定向 · 可消杀 · 好收获</text>
+                  <path d="M371 175c20 36 63 51 114 51s94-15 114-51" fill="none" stroke="#4b3527" stroke-width="18" stroke-linecap="round" opacity=".36"/>
+                  <path d="M380 169c23 28 59 40 105 40s82-12 105-40" fill="none" stroke="url(#troughGrad)" stroke-width="13" stroke-linecap="round"/>
+                  <path d="M380 169c24 30 59 43 105 43s82-13 105-43" fill="none" stroke="#8f6a45" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+                  <path d="M407 197c25-16 59-19 94-8 22 7 42 5 61-4-17 16-46 18-76 9-33-10-57-8-79 3Z" fill="url(#yamGrad)"/>
+                  <path d="M421 194c29-11 60-9 88 1 18 6 34 5 49-1" fill="none" stroke="#935421" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+                  <path d="M442 183c-4-24-3-43 2-60m6 62c9-14 19-23 32-29m-7-12c3-12 10-21 21-27" fill="none" stroke="#6e8d55" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M442 123c-13-10-24-13-37-12 9 13 21 20 37 21Zm20-17c11-12 23-18 38-19-7 15-19 25-38 27Z" fill="#789559"/>
+                  <path d="M457 165c13 2 25 7 35 15" fill="none" stroke="#b44d2f" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+                  <g class="microbe microbe-good"><circle cx="375" cy="225" r="5"/><circle cx="405" cy="240" r="4"/><circle cx="557" cy="219" r="4.5"/><circle cx="587" cy="246" r="4"/><circle cx="468" cy="249" r="4"/><circle cx="518" cy="242" r="5"/></g>
+                  <g class="microbe microbe-bad"><circle cx="580" cy="304" r="3.5"/><circle cx="609" cy="330" r="3"/></g>
+                  <path d="M476 229c23 8 57 8 82-2" fill="none" stroke="#d99a3d" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+                  <path d="M494 243c17 4 38 4 55-2" fill="none" stroke="#d99a3d" stroke-width="3" stroke-linecap="round" opacity=".38"/>
+                  <rect x="378" y="272" width="212" height="62" rx="15" fill="#fffdf8" fill-opacity=".92"/>
+                  <circle cx="398" cy="292" r="5" fill="#b44d2f"/><text x="411" y="296" font-size="12" font-weight="700" fill="#18271f">靶向消杀表层土</text>
+                  <circle cx="398" cy="315" r="5" fill="#4d6b50"/><text x="411" y="319" font-size="12" font-weight="700" fill="#18271f">菌肥重建微生态</text>
+                  <rect x="378" y="356" width="212" height="142" rx="17" fill="#18271f" fill-opacity=".88"/>
+                  <text x="398" y="386" font-size="12" font-weight="700" fill="#d89b3d">首年目标</text>
+                  <text x="398" y="412" font-size="14" fill="#fffdf8">验证槽型本地适配性</text>
+                  <text x="398" y="438" font-size="12" fill="#cfd9ce">商品薯产量 · 商品率 · 畸形率</text>
+                  <text x="398" y="462" font-size="12" fill="#cfd9ce">根结线虫指数 · 用工与成本</text>
+                  <text x="398" y="484" font-size="11" fill="#9fb29f">→ 胜出槽型进入次年析因试验</text>
+                </g>
+                <text x="44" y="522" font-size="10.5" fill="#5d695f">示意剖面 · 非按比例绘制 · 不构成具体槽体施工图</text>
+              </svg>
+              <figcaption><span class="pulse-dot"></span>研究假设：把“深层不可控”变成“表层可消杀、可重建、可收获”。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="metric-strip reveal" aria-label="关键背景与证据数字">
+          <div class="metric-item"><div class="metric-top"><span class="metric-value">6–7<small>年</small></span><span class="tag tag-local">本地背景</span></div><p>传统休耕周期</p><small>项目组口径；公开论文亦报道约 6 年</small></div>
+          <div class="metric-item"><div class="metric-top"><span class="metric-value">2<small>万亩</small></span><span class="tag tag-local">公开报道</span></div><p>卧龙镇常年种植面积</p><small>带动 4800 户 · 年产 10 万吨</small></div>
+          <div class="metric-item"><div class="metric-top"><span class="metric-value">+31.77<small>%</small></span><span class="tag tag-lit">文献实测</span></div><p>复合木霉 T4 商品薯增产</p><small>南京定向槽 · n=4 · 仅 T4 显著</small></div>
+          <div class="metric-item"><div class="metric-top"><span class="metric-value">−75.7<small>%</small></span><span class="tag tag-lit">文献实测</span></div><p>连作 3 年真菌 ASV 丰富度</p><small>山东沙质土 · 827 → 201 · n=3</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidence" aria-labelledby="evidence-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>01</span> 连作障碍证据</p>
+            <h2 id="evidence-title">连作不是简单的<br>“一年比一年差”。</h2>
+          </div>
+          <div class="section-aside">
+            <div class="identity-tags"><span class="tag tag-lit">文献实测</span><span class="tag tag-meta">山东菏泽 · 沙质土 · C0–C3 · n=3 复合样</span></div>
+            <p>公开数据里更值得警惕的是<b>非线性重组</b>：第 1 年有机质与部分真菌先升，第 2 年病原相关属集中抬头，第 3 年多样性仍低、优势类群却已换人。单次消杀若不同步重建，可能只是把群落推向另一种失衡。</p>
+          </div>
+        </div>
+
+        <article class="card card-wide reveal">
+          <div class="card-head">
+            <div><p class="card-kicker">连作年限梯度 · 0 → 3 年</p><h3>六条曲线，读出土壤的“先扰动、后重组”</h3></div>
+            <div class="micro-note">悬停 / 聚焦数据点查看原始值</div>
+          </div>
+          <div id="gradient-small-multiples" class="small-multiples" aria-live="polite"></div>
+        </article>
+
+        <div class="two-col pressure-layout">
+          <article class="card reveal">
+            <div class="card-head">
+              <div><p class="card-kicker">探索性综合指标</p><h3>连作压力指数</h3></div>
+              <span class="source-chip">0–100</span>
+            </div>
+            <div id="pressure-chart" class="chart-box"></div>
+            <p class="chart-caption">四项指标（pH 碱化、真菌丰富度损失、Mortierella 损失、病原相关属负载）分别做 0–100 方向化极差标准化后等权平均。指数只适用于本数据集内相对比较，不是绝对土壤健康诊断。</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-head">
+              <div><p class="card-kicker">敏感性分析 · 留一指标</p><h3>换一组指标，结论会变吗？</h3></div>
+            </div>
+            <div id="pressure-sensitivity" class="sensitivity-box"></div>
+            <div class="callout callout-warn"><strong>会。</strong>完整指数为 C2 91.0 &gt; C3 75.1；一旦去掉“病原相关属负载”，C3 98.6 反超 C2 88.0。因此更稳妥的结论是：<b>C2–C3 同处高压平台</b>，而不是断言第 2 年一定比第 3 年更糟。</div>
+          </article>
+        </div>
+
+        <article class="card card-wide reveal">
+          <div class="card-head card-head-wrap">
+            <div><p class="card-kicker">真菌属相对丰度 · 14 个属中的 11 个关键属</p><h3>从“病原峰值”到“机会类群扩张”</h3></div>
+            <div class="segmented" role="group" aria-label="热图着色方式">
+              <button type="button" class="is-active" data-heat-mode="raw">原始占比着色</button>
+              <button type="button" data-heat-mode="normalized">属内峰值归一</button>
+            </div>
+          </div>
+          <div id="taxa-heatmap" class="heatmap-wrap" aria-live="polite"></div>
+          <div class="legend-row">
+            <span><i class="legend-swatch swatch-pathogen"></i>病原相关属（探索性合计）</span>
+            <span><i class="legend-swatch swatch-beneficial"></i>潜在有益 / 生防相关</span>
+            <span><i class="legend-swatch swatch-context"></i>情境类群</span>
+            <span class="legend-gradient"><span>低</span><i></i><span>高</span></span>
+          </div>
+          <p class="chart-caption">颜色显示相对丰度强度，格内数字为论文报告的平均相对丰度（%）。分组仅为探索性：例如 Dactylonectria、Neocosmospora、Ilyonectria 在论文摘要中被指出富集，但“属”级丰度不能单独证明致病性。</p>
+        </article>
+
+        <div class="insight-grid reveal">
+          <article class="insight-card"><span class="insight-index">A</span><h3>第 2 年出现病原相关属峰值</h3><p>Fusarium + Dactylonectria + Neocosmospora + Ilyonectria 合计从 C1 的 7.2% 升至 C2 的 <b>30.7%</b>（C0 的 5.58 倍），随后 C3 回落至 6.7%。</p></article>
+          <article class="insight-card"><span class="insight-index">B</span><h3>第 3 年不是回到起点</h3><p>真菌 ASV 数仍只有 C0 的 24.3%；Brunneochlamydosporium 从 0.2% 扩张到 <b>44.6%</b>，Mortierella 则下降 88.4%。群落已换成低多样性、机会类群占优的新状态。</p></article>
+          <article class="insight-card"><span class="insight-index">C</span><h3>“总数稳定”掩盖了细菌替换</h3><p>细菌总 ASV 数仅下降 5.8%，但唯一细菌 ASV 下降 <b>44.5%</b>；C1 还出现过短暂上升（总 ASV +41.7%）。只看总丰富度会漏掉结构变化。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="trichoderma" aria-labelledby="trich-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>02</span> 微生态重建证据</p>
+            <h2 id="trich-title">复合木霉 T4：<br>有希望的候选，<br>不是现成答案。</h2>
+          </div>
+          <div class="section-aside">
+            <div class="identity-tags"><span class="tag tag-lit">文献实测</span><span class="tag tag-meta">江苏南京 · 定向槽 · 2022 · 每处理 4 小区</span></div>
+            <p>在定向槽模式下，三株木霉复合处理 T4 的商品薯产量较 CK 提高 <b>31.77%</b>，是 4 个接种处理中唯一统计显著者。但同一试验里，养分综合指数最高的却是 T3，不是 T4——产量、品质与土壤养分并非同一条直线。</p>
+          </div>
+        </div>
+
+        <div class="two-col two-col-wide-left">
+          <article class="card reveal">
+            <div class="card-head">
+              <div><p class="card-kicker">商品薯产量指数 · CK = 100</p><h3>只有复合菌 T4 达到统计显著</h3></div>
+              <span class="source-chip">n = 4 / 处理</span>
+            </div>
+            <div id="yield-chart" class="chart-box"></div>
+            <p class="chart-caption">柱高从 0 起算，避免截断纵轴夸大差异；虚线为 CK=100。总产量在各处理间无显著差异；论文报告的是<b>商品薯（优质果）产量</b>，T4 相对 CK +31.77% 且显著。</p>
+          </article>
+
+          <aside class="card card-accent reveal">
+            <p class="card-kicker">怎么读 T4</p>
+            <h3>把“菌株组合”当作假设，<br>而不是把“复合木霉”当作通用结论。</h3>
+            <ul class="check-list">
+              <li><b>+31.77%</b> 是特定地点、特定槽型、特定 3 株组合的结果（n=4）。</li>
+              <li>T3 养分综合指数最高（151.6），商品薯产量指数却仅 101.38，且不显著。</li>
+              <li>T4 的速效钾最高（272.00 mg/kg），但养分提升并不能单独解释商品薯收益。</li>
+              <li>论文的 PCoA / RDA 提示：复合接种富集芽孢杆菌属与木霉属，可能同时改变群落装配与养分转化。</li>
+            </ul>
+            <div class="candidate-banner"><span class="candidate-label">次年候选策略</span><p>把“复合木霉候选”与“芽孢杆菌 + 木霉复合菌群”并列进入襄阳本地 2×3 析因试验；先在本地验证，再谈推广与剂量。</p></div>
+          </aside>
+        </div>
+
+        <div class="two-col equal-cols">
+          <article class="card reveal">
+            <div class="card-head"><div><p class="card-kicker">土壤理化响应 · 相对 CK 变化</p><h3>养分矩阵：T3 与 T4 各有强项</h3></div></div>
+            <div id="nutrient-matrix" class="matrix-wrap"></div>
+            <p class="chart-caption">格内主数字为处理均值相对 CK 的百分比变化，下方小字为原始均值。悬停查看 Hedges’ g 与近似 95% CI。综合指数 = OM、TN、AP、AK 四项相对 CK 百分比的平均（pH 不纳入）。</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-head"><div><p class="card-kicker">处理级探索 · n = 5，仅作假设生成</p><h3>养分更好 ≠ 商品薯更高</h3></div></div>
+            <div id="fertility-scatter" class="chart-box"></div>
+            <p class="chart-caption">Pearson r = 0.39（n=5）。T3 的养分指数最高但产量几乎不动；T4 的养分指数略低于 T3，却拿到最高商品薯产量。这提示需要同时测微生物定殖、品质与库源关系，而不能只盯氮磷钾。</p>
+          </article>
+        </div>
+
+        <div class="callout callout-inline reveal">
+          <span class="tag tag-meta">方法提醒</span>
+          <p>论文可检索表格没有明确标注“±”是 SD 还是 SE。本页土壤指标的 Hedges’ g 与近似区间按 <b>SD</b> 假设计算，仅用于展示效应量级；商品薯产量采用论文正文直接报告值，不参与该假设计算。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>03</span> 从证据到本地试验</p>
+            <h2 id="roadmap-title">先验证槽型，<br>再重建土壤生态。</h2>
+          </div>
+          <div class="section-aside">
+            <div class="identity-tags"><span class="tag tag-plan">本地规划</span><span class="tag tag-meta">建议方案 · 需项目组预注册与本地审批</span></div>
+            <p>首季不追求“一步解决连作”，而是用低风险试点回答槽型是否适配，并为次年试验估计真实方差。每个阶段都设置继续 / 调整门槛，避免把有限资源押在未经验证的假设上。</p>
+          </div>
+        </div>
+
+        <div class="roadmap-layout reveal">
+          <div class="stage-tabs" role="tablist" aria-label="试验阶段">
+            <button type="button" role="tab" id="tab-year1" aria-controls="roadmap-panel" aria-selected="true" data-stage="year1"><span>Y1</span>首年 · 槽型试点</button>
+            <button type="button" role="tab" id="tab-year2" aria-controls="roadmap-panel" aria-selected="false" tabindex="-1" data-stage="year2"><span>Y2</span>次年 · 消杀 × 菌肥</button>
+            <button type="button" role="tab" id="tab-long_term" aria-controls="roadmap-panel" aria-selected="false" tabindex="-1" data-stage="long_term"><span>Y3+</span>长期 · 连作与种质</button>
+          </div>
+          <div id="roadmap-panel" class="roadmap-panel" role="tabpanel" aria-labelledby="tab-year1" tabindex="0"></div>
+        </div>
+
+        <article class="card land-card reveal">
+          <div class="land-card-copy">
+            <p class="card-kicker">土地周转情景演算 · 仅数学示意</p>
+            <h3>如果休耕从 6.5 年缩短到 <span id="fallow-label">1.5</span> 年，<br>同样一块地能多出多少有效种植面积？</h3>
+            <p>按“种 1 年 + 休耕 F 年”的长期稳态估算，年有效种植面积 = 土地基数 ÷ (1 + F)。这不是襄阳已实现的结果，而是帮助理解“缩短休耕”为何是土地利用率问题的核心。</p>
+            <div class="slider-group">
+              <label for="land-base"><span>连作障碍地块基数</span><output id="land-base-value">1000 亩</output></label>
+              <input id="land-base" type="range" min="100" max="1000" step="100" value="1000">
+              <label for="target-fallow"><span>希望缩短到的休耕年限</span><output id="target-fallow-value">1.5 年</output></label>
+              <input id="target-fallow" type="range" min="1" max="5" step="0.5" value="1.5">
+            </div>
+          </div>
+          <div class="land-results">
+            <div class="land-compare">
+              <div class="land-row">
+                <div class="land-row-head"><span>传统休耕 6.5 年</span><strong id="traditional-active">133 亩 / 年</strong></div>
+                <div class="stack-bar"><span id="traditional-planted" class="stack-planted"></span><span class="stack-fallow"></span></div>
+                <small>有效种植比例 <b id="traditional-fraction">13.3%</b></small>
+              </div>
+              <div class="land-row">
+                <div class="land-row-head"><span>目标休耕 <span class="target-years">1.5</span> 年</span><strong id="target-active">400 亩 / 年</strong></div>
+                <div class="stack-bar"><span id="target-planted" class="stack-planted stack-target"></span><span class="stack-fallow stack-fallow-target"></span></div>
+                <small>有效种植比例 <b id="target-fraction">40.0%</b></small>
+              </div>
+            </div>
+            <div class="land-kpis">
+              <div><span>等效新增年种植面积</span><strong id="extra-area">267 亩</strong></div>
+              <div><span>按 4000 kg/亩折算新增产能</span><strong id="extra-output">1,067 吨</strong></div>
+            </div>
+            <p class="chart-caption">情景参数：传统休耕 6.5 年；折算单产 4000 kg/亩（公开报道区间 4000–4500 kg/亩的下限）。现实收益还受价格、成本、病害回弹与市场容量约束。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>04</span> 试验落地工具</p>
+            <h2 id="design-title">可复现的<br>随机区组布局。</h2>
+          </div>
+          <div class="section-aside">
+            <div class="identity-tags"><span class="tag tag-sim">模拟规划</span><span class="tag tag-meta">固定种子 · 区组内随机 · 可导出 CSV</span></div>
+            <p>默认布局由分析脚本生成并写入 <code>analysis.json</code>；你也可以输入新种子现场重排。正式试验前请把最终种子、布局 CSV 与地块草图一并归档，避免“看起来随机”的田间偏差。</p>
+          </div>
+        </div>
+
+        <div class="layout-tool reveal">
+          <div class="layout-toolbar">
+            <div class="segmented segmented-large" role="group" aria-label="选择试验布局">
+              <button type="button" class="is-active" data-layout-design="year1">首年 · 3 处理 × 4 区组</button>
+              <button type="button" data-layout-design="year2">次年 · 2×3 析因 × 4 区组</button>
+            </div>
+            <div class="seed-controls">
+              <label for="layout-seed">随机种子</label>
+              <input id="layout-seed" type="number" inputmode="numeric" value="20261216" min="1" step="1">
+              <button type="button" class="btn btn-small btn-primary" id="reroll-layout">重新随机</button>
+              <button type="button" class="btn btn-small btn-ghost" id="download-layout">导出 CSV</button>
+            </div>
+          </div>
+          <div class="layout-meta" id="layout-meta"></div>
+          <div id="layout-grid" class="layout-grid" aria-live="polite"></div>
+          <div class="layout-legend" id="layout-legend"></div>
+        </div>
+
+        <div class="design-notes reveal">
+          <article class="note-card"><span>01</span><h3>先画地块再落处理</h3><p>记录区组方向、坡度、前茬、排灌口与保护行。区组应尽量同质，处理在区组内随机，而不是沿一条直线循环排列。</p></article>
+          <article class="note-card"><span>02</span><h3>把“槽型”与“管理”分开</h3><p>首年只改变栽培模式，种薯等级、施肥、灌溉和防病保持一致；否则无法判断差异来自槽型还是管理。</p></article>
+          <article class="note-card"><span>03</span><h3>把消杀与重建拆成因子</h3><p>次年所有小区使用胜出槽型，消杀 D 与菌肥 M 交叉，才可检验“只消杀”“只补菌”“消杀 + 补菌”的差别。</p></article>
+          <article class="note-card"><span>04</span><h3>用首季方差更新功效</h3><p>首季结束后把实测 CV 与处理方差写回工作流，再决定次年区组数；不要用文献或假设方差替代本地数据。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="power" aria-labelledby="power-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>05</span> 功效规划</p>
+            <h2 id="power-title">需要多少区组，<br>才能看见差异？</h2>
+          </div>
+          <div class="section-aside">
+            <div class="identity-tags"><span class="tag tag-sim">Monte Carlo 模拟</span><span class="tag tag-meta">α = 0.05 · 1200 次 / 情景 · 固定种子</span></div>
+            <p>功效取决于你愿意检测多大的真实差异，以及田间变异有多大。下面的曲线不是“保证显著”，而是把样本量、效应量与风险放在同一张桌上讨论。</p>
+          </div>
+        </div>
+
+        <article class="card power-card reveal">
+          <div class="power-controls">
+            <div class="field">
+              <label for="power-design">检验目标</label>
+              <select id="power-design">
+                <option value="year1">首年 · 槽型处理总体差异（3 处理）</option>
+                <option value="year2D">次年 · 土壤消杀主效应（2×3）</option>
+                <option value="year2M">次年 · 菌肥主效应（2×3）</option>
+                <option value="year2I">次年 · 消杀 × 菌肥交互（2×3）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="power-cv">误差变异系数 CV</label>
+              <select id="power-cv">
+                <option value="0.10">10%（乐观）</option>
+                <option value="0.15" selected>15%（默认）</option>
+                <option value="0.20">20%（偏保守）</option>
+                <option value="0.25">25%（高风险）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="power-lift">最大处理提升</label>
+              <select id="power-lift">
+                <option value="0.10">10%</option>
+                <option value="0.15">15%</option>
+                <option value="0.20">20%</option>
+                <option value="0.25">25%</option>
+                <option value="0.30" selected>30%</option>
+                <option value="0.35">35%</option>
+              </select>
+            </div>
+          </div>
+          <div class="power-body">
+            <div id="power-chart" class="chart-box power-chart"></div>
+            <div class="power-side">
+              <div class="power-stat"><span>80% 功效所需区组</span><strong id="power-needed">—</strong><small id="power-needed-note">—</small></div>
+              <div class="power-stat-row">
+                <div><span>4 区组</span><strong id="power-b4">—</strong></div>
+                <div><span>5 区组</span><strong id="power-b5">—</strong></div>
+                <div><span>6 区组</span><strong id="power-b6">—</strong></div>
+              </div>
+              <div class="callout callout-small" id="power-interpretation"></div>
+            </div>
+          </div>
+          <details class="method-details">
+            <summary>模拟模型与假设</summary>
+            <p id="power-model-note"></p>
+            <p>首年 3 处理效应为 0、0.65×lift、1.00×lift；次年 2×3 析因中 D 主效应 = 0.60×lift，M 两水平分别 = 0.50×lift 与 0.60×lift，最强协同 = 0.42×lift。每个区组有 3 个（首年）或 6 个（次年）小区，区组效应 SD 为 0.5×CV，误差 SD 为 CV，商品薯产量基线为 100。检验使用 α=0.05 的嵌套 F 检验；每个情景 1200 次 Monte Carlo，固定种子结果可复现。</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="workflow" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-head section-head-dark reveal">
+          <div>
+            <p class="kicker"><span>06</span> 工作流与 SKILL</p>
+            <h2 id="workflow-title">不是一次性做图，<br>而是沉淀一条工作流。</h2>
+          </div>
+          <div class="section-aside">
+            <div class="identity-tags"><span class="tag tag-skill">SKILL v1.0.0</span><span class="tag tag-meta tag-meta-dark">yam-continuous-cropping</span></div>
+            <p>所有图表都由同一个自建 SKILL 驱动的脚本生成。公开证据、功效模拟和本地试验模式共享统计与质控内核；换成真实小区数据时，无需重做分析流程。</p>
+          </div>
+        </div>
+
+        <div class="workflow-flow reveal">
+          <article><span class="flow-step">01 · 输入</span><h3>开放证据 + 本地模板</h3><p>论文表格提取为 CSV，附来源映射；本地小区、土壤与微生物数据按模板录入，禁止伪造观测。</p><code>analysis/data/*.csv</code></article>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <article><span class="flow-step">02 · SKILL</span><h3>质控 → 统计 → 模拟</h3><p>相对变化、Hedges’ g、压力指数敏感性、RCBD/析因模型、Monte Carlo 功效与解读护栏。</p><code>skills/yam-continuous-cropping/</code></article>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <article><span class="flow-step">03 · 产物</span><h3>JSON + 测试 + 网站</h3><p>输出分析包、质量报告、随机化布局与可下载证据表；自动化测试与校验脚本阻断不一致。</p><code>analysis/outputs/*.json</code></article>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <article><span class="flow-step">04 · 本地</span><h3>真实小区数据接入</h3><p>导入首季小区记录后，脚本直接输出处理均值、RCBD ANOVA、Holm 两两比较与离群标记。</p><code>analyze-trial.mjs</code></article>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="work-card reveal">
+            <div class="work-card-head"><span class="dot-cluster"><i></i><i></i><i></i></span><span>skills/yam-continuous-cropping/SKILL.md</span></div>
+            <pre><code>---
+name: yam-continuous-cropping
+description: 复现山药连作障碍与微生态调控的公开证据，并设计、质控和分析 U 型槽、土壤消杀及菌肥田间试验。
+---
+
+# 山药连作障碍试验与证据分析
+## 目标 / 输入数据 / 工作流 / 质量门 / 资源索引
+1. 锁定问题与数据来源
+2. 数据导入与结构校验
+3. 统计与定量分析
+4. 解读护栏
+5. 可视化与输出</code></pre>
+            <div class="code-caption">完整定义 + 数据来源 + 试验方案 + 解读护栏</div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-card-head"><span class="dot-cluster"><i></i><i></i><i></i></span><span>workflow/invocation-log.md</span></div>
+            <div class="log-list">
+              <div class="log-item"><span class="log-time">STEP 01</span><div><b>调用 SKILL 执行文献复现</b><code>node skills/yam-continuous-cropping/scripts/analyze-literature.mjs</code><small>生成 4 张证据表分析、首年/次年各 144 个功效情景（共 345,600 次模拟）、随机化布局与摘要</small></div></div>
+              <div class="log-item"><span class="log-time">STEP 02</span><div><b>校验本地试验模板</b><code>analyze-trial.mjs --input analysis/templates --schema-only</code><small>4/4 模板表头通过；空模板不产生伪造观测</small></div></div>
+              <div class="log-item"><span class="log-time">STEP 03</span><div><b>运行统计与本地分析测试</b><code>node --test tests/stats.test.mjs</code><small>8 项测试全部通过：分布函数、RCBD、析因模型、随机化、试验分析器</small></div></div>
+              <div class="log-item"><span class="log-time">STEP 04</span><div><b>发布前质量门</b><code>validate-project.mjs</code><small id="workflow-validation-status">等待校验结果…</small></div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="artifact-bar reveal">
+          <div><span class="artifact-label">可下载产物</span><p>全部由工作流生成，可审计、可复算。</p></div>
+          <div class="artifact-links">
+            <a href="assets/data/SKILL.md">SKILL 定义 .md</a><a href="assets/data/invocation-log.md">调用记录 .md</a><a href="assets/data/summary.md">分析摘要 .md</a><a href="assets/data/analysis.json">完整分析包 .json</a><a href="assets/data/cropping_gradient.csv">连作梯度 .csv</a><a href="assets/data/fungal_genera.csv">真菌属 .csv</a><a href="assets/data/trichoderma_trial.csv">木霉试验 .csv</a><a href="assets/data/quality_report.json">质量报告 .json</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>07</span> 来源、引用与边界</p>
+            <h2 id="sources-title">每个数字都要有出处，<br>每个结论都要有边界。</h2>
+          </div>
+          <div class="section-aside"><p>本页优先使用开放获取论文、政府公开信息与正式标准。文献数据用于提出假设和规划本地试验，不替代襄阳本地验证。</p></div>
+        </div>
+
+        <div class="source-grid reveal">
+          <article class="source-card">
+            <div class="source-top"><span class="source-type">核心论文 · 连作梯度</span><span class="tag tag-lit">CC BY 4.0</span></div>
+            <h3>Short-Term Continuous Cropping of <i>Dioscorea polystachya</i> Alters the Rhizosphere Soil Microbiome and Degrades Soil Fertility</h3>
+            <p>Liu G, Liu W, Chen X, et al. <i>Agronomy</i>, 2026, 16(1): 59.</p>
+            <div class="source-links"><a href="https://www.mdpi.com/2073-4395/16/1/59" target="_blank" rel="noopener">论文页面 ↗</a><a href="https://doi.org/10.3390/agronomy16010059" target="_blank" rel="noopener">DOI ↗</a></div>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="source-type">核心论文 · 木霉试验</span><span class="tag tag-lit">中文期刊</span></div>
+            <h3>促生木霉菌施用对山药生长及土壤微生物区系的影响</h3>
+            <p>程欢欢, 王琰, 袁紫仪, 等. <i>土壤</i>, 2025, 57(5): 1025–1033.</p>
+            <div class="source-links"><a href="http://soils.issas.ac.cn/html/tr/2025/5/tr202411110450.htm" target="_blank" rel="noopener">论文页面 ↗</a><a href="https://doi.org/10.13758/j.cnki.tr.2025.05.009" target="_blank" rel="noopener">DOI ↗</a></div>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="source-type">行业标准</span><span class="tag tag-meta">2026-05-01 实施</span></div>
+            <h3>NY/T 4796—2025《山药连作障碍综合防控技术规程》</h3>
+            <p>农业农村部，2025-12-09 发布。涵盖基肥、翻土开沟、土壤消毒、土壤菌群修复、种栽处理与效果调查。<b>适用范围为河北、山西、河南、山东等地沙质壤土，未列湖北。</b></p>
+            <div class="source-links"><a href="http://www.aqsc.agri.cn/zlbz/bzgg/pgazzp/202604/P020260401621955977474.pdf" target="_blank" rel="noopener">标准 PDF ↗</a></div>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="source-type">襄阳产业背景</span><span class="tag tag-local">政府公开信息</span></div>
+            <h3>一根山药托起一座山药小镇</h3>
+            <p>襄阳市农业农村局，2024-11-08。卧龙镇常年种植 2 万亩、带动 4800 户，独有品种“九斤黄”年产 10 万吨、年销售 4.6 亿元。</p>
+            <div class="source-links"><a href="http://nyncj.xiangyang.gov.cn/nygl/202411/t20241108_3704050.shtml" target="_blank" rel="noopener">原文 ↗</a></div>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="source-type">区域生产指导</span><span class="tag tag-meta">全国农技中心</span></div>
+            <h3>2025 年全国山药生产技术指导意见</h3>
+            <p>全国农技中心粮食作物技术处，2025-04-09。南方产区包括湖南、湖北、广东、广西、海南等地，用于核对区域生产背景。</p>
+            <div class="source-links"><a href="https://nyj.yl.gov.cn/yw_0/nyfw/njtg/202504/t20250409_1987677_wap.html" target="_blank" rel="noopener">原文转载 ↗</a></div>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="source-type">风险证据 · 槽内高温</span><span class="tag tag-meta">定性引用</span></div>
+            <h3>浅生定向槽坡面覆盖降温对淮山药生长和块茎膨大发育的影响</h3>
+            <p><i>中国蔬菜</i>, 2025(5)。浅生定向槽内高温可导致块茎畸形，坡面覆盖降温可降低畸形率；本页未提取数值，仅将高温与畸形率列为首季风险监测项。</p>
+            <div class="source-links"><a href="https://www.cnveg.org/CN/10.19928/j.cnki.1000-6346.2025.4005" target="_blank" rel="noopener">期刊页面 ↗</a></div>
+          </article>
+        </div>
+
+        <div class="boundary-box reveal">
+          <div class="boundary-head"><span class="tag tag-meta">解读边界</span><h3>发布前的六条“不要过度解读”</h3></div>
+          <ol class="boundary-list">
+            <li><b>空间替代时间：</b>山东 C0–C3 来自同一区域不同连作年限地块，不是同一地块连续 3 年追踪；不能排除地块本底差异。</li>
+            <li><b>单点、小样本：</b>连作梯度 n=3 复合样，木霉试验 n=4 小区；地点、土壤与年份都会限制外推。</li>
+            <li><b>属级丰度 ≠ 致病性：</b>Dactylonectria、Neocosmospora、Ilyonectria、Fusarium 与病害相关，但属内存在非致病成员，需 qPCR、分离或回接验证。</li>
+            <li><b>T4 是特定菌株组合：</b>南京结果支持把复合菌群作为候选假设，不等于任意“复合木霉”产品在襄阳同样有效。</li>
+            <li><b>标准与药剂边界：</b>NY/T 4796—2025 未列湖北；消杀药剂、剂量、安全间隔与菌剂登记必须由本地植保与安全负责人确认。</li>
+            <li><b>品种名核对：</b>本页按项目口径使用‘酒精黄’，公开报道多写作‘九斤黄’；正式论文与推广材料需在种源建档时核对登记名与地方别名。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#top">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="currentColor"/><path d="M22 35c-6-5-10-10-10-16 0-5 3.5-8 8-8 1.5-2.8 4.8-3.4 7.5-1.4 3.5 2.8 4 7.5 2.7 12.2C28.7 26.8 25.5 31.7 22 35Z" fill="#d89b3d"/><path d="M12 26c5.5 2 15 2 21-1.5" fill="none" stroke="#b44d2f" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="brand-text"><strong>山药连作障碍</strong><small>AI4S 研究工作流 · 襄阳</small></span>
+        </a>
+        <p>面向真实科研需求的可复现数据分析和可视化项目。工作流 <code>yam-continuous-cropping</code> v1.0.0 · 数据截至 2026-12-16。</p>
+      </div>
+      <div class="footer-links"><h4>快速跳转</h4><a href="#evidence">连作证据</a><a href="#trichoderma">木霉试验</a><a href="#roadmap">试验路线</a><a href="#design">随机布局</a><a href="#power">功效规划</a><a href="#workflow">SKILL 与调用记录</a></div>
+      <div class="footer-links"><h4>复现入口</h4><a href="assets/data/summary.md">分析摘要</a><a href="assets/data/analysis.json">完整分析包</a><a href="assets/data/cropping_gradient.csv">连作梯度 CSV</a><a href="assets/data/trichoderma_trial.csv">木霉试验 CSV</a><a href="#sources">来源与引用</a></div>
+    </div>
+    <div class="container footer-bottom"><span>公开证据复现 + 本地试验规划 · 不含襄阳本地实测结果</span><span>Built with a custom SKILL, zero-dependency Node &amp; static web.</span></div>
+  </footer>
+
+  <div id="viz-tooltip" class="viz-tooltip" role="status" aria-live="polite" hidden></div>
+  <a class="to-top" href="#top" aria-label="返回顶部">↑</a>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

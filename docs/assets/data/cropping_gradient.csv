@@ -1,0 +1,6 @@
+treatment,label,crop_years,is_unplanted_control,n,ph_mean,ph_sd,om_mean,om_sd,cec_mean,cec_sd,fungal_asv,unique_fungal_asv,bacterial_asv,unique_bacterial_asv
+C0,未种植对照（相邻地块）,0,true,3,8.19,0.04,12.64,0.16,6.38,0.15,827,684,3791,2512
+C1,连作 1 年,1,false,3,8.46,0.03,19.28,0.15,8.23,0.08,471,326,5371,3221
+C2,连作 2 年,2,false,3,8.76,0.04,14.74,0.11,33.62,0.28,303,190,4179,1771
+C3,连作 3 年,3,false,3,8.90,0.04,13.48,0.03,33.35,0.18,201,126,3572,1393
+

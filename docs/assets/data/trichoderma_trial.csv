@@ -1,0 +1,7 @@
+treatment,strain_label,strain_full,n,yield_index,yield_gain_pct,yield_significant,ph_mean,ph_sd,om_mean,om_sd,tn_mean,tn_sd,ap_mean,ap_sd,ak_mean,ak_sd,height_gain_pct,leaf_length_gain_pct,leaf_width_gain_pct
+CK,不接种对照,不接种木霉菌剂（CK）,4,100.00,0.00,false,6.26,0.12,21.40,1.06,0.78,0.08,40.40,1.42,209.03,11.08,0.0,0.0,0.0
+T1,贵州木霉 NJAU4742,Trichoderma guizhouense NJAU4742,4,107.29,7.29,false,6.31,0.08,19.60,3.13,1.26,0.12,53.70,4.05,207.06,6.18,85.2,67.6,66.2
+T2,桔绿木霉 JS84,桔绿木霉 JS84,4,126.37,26.37,false,6.00,0.34,27.40,0.91,0.88,0.19,60.50,4.86,241.07,4.81,,73.8,49.7
+T3,长枝木霉 MD30,Trichoderma longibrachiatum MD30,4,101.38,1.38,false,6.34,0.05,26.10,2.14,1.55,0.37,67.10,3.64,250.08,13.63,,,48.3
+T4,复合菌（3 株联合）,复合菌 NJAU4742 + JS84 + MD30,4,131.77,31.77,true,6.32,0.04,28.90,3.63,1.31,0.11,64.70,8.63,272.00,2.81,104.4,91.6,91.0
+

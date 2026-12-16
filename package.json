@@ -1,0 +1,19 @@
+{
+  "name": "xiangyang-yam-resilience-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable AI4S workflow for Chinese yam continuous cropping obstacle trials in Xiangyang.",
+  "scripts": {
+    "analyze": "node skills/yam-continuous-cropping/scripts/analyze-literature.mjs",
+    "template:check": "node skills/yam-continuous-cropping/scripts/analyze-trial.mjs --input analysis/templates --schema-only",
+    "validate": "node skills/yam-continuous-cropping/scripts/validate-project.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

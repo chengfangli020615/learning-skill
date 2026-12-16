@@ -1,0 +1,290 @@
+{
+  "year1": {
+    "seed": 20261216,
+    "design": "3 处理 × 4 区组 RCBD（12 小区）",
+    "labels": {
+      "V": "垂直打孔（CK）",
+      "U": "U 型槽 / 优型槽",
+      "S": "斜槽 / 定向槽"
+    },
+    "layout": [
+      {
+        "block": "B01",
+        "position": 1,
+        "plotId": "B01-1",
+        "treatment": "V"
+      },
+      {
+        "block": "B01",
+        "position": 2,
+        "plotId": "B01-2",
+        "treatment": "S"
+      },
+      {
+        "block": "B01",
+        "position": 3,
+        "plotId": "B01-3",
+        "treatment": "U"
+      },
+      {
+        "block": "B02",
+        "position": 1,
+        "plotId": "B02-1",
+        "treatment": "U"
+      },
+      {
+        "block": "B02",
+        "position": 2,
+        "plotId": "B02-2",
+        "treatment": "S"
+      },
+      {
+        "block": "B02",
+        "position": 3,
+        "plotId": "B02-3",
+        "treatment": "V"
+      },
+      {
+        "block": "B03",
+        "position": 1,
+        "plotId": "B03-1",
+        "treatment": "U"
+      },
+      {
+        "block": "B03",
+        "position": 2,
+        "plotId": "B03-2",
+        "treatment": "S"
+      },
+      {
+        "block": "B03",
+        "position": 3,
+        "plotId": "B03-3",
+        "treatment": "V"
+      },
+      {
+        "block": "B04",
+        "position": 1,
+        "plotId": "B04-1",
+        "treatment": "S"
+      },
+      {
+        "block": "B04",
+        "position": 2,
+        "plotId": "B04-2",
+        "treatment": "V"
+      },
+      {
+        "block": "B04",
+        "position": 3,
+        "plotId": "B04-3",
+        "treatment": "U"
+      }
+    ]
+  },
+  "year2": {
+    "seed": 20261217,
+    "design": "2×3 析因 RCBD（4 区组 × 6 组合 = 24 小区）",
+    "labels": {
+      "D0": "不消杀",
+      "D1": "合规靶向消杀",
+      "M0": "不接种",
+      "M1": "复合木霉候选",
+      "M2": "芽孢杆菌 + 木霉"
+    },
+    "layout": [
+      {
+        "block": "B01",
+        "position": 1,
+        "plotId": "B01-1",
+        "disinfection": "D1",
+        "inoculant": "M2",
+        "cell": "D1×M2"
+      },
+      {
+        "block": "B01",
+        "position": 2,
+        "plotId": "B01-2",
+        "disinfection": "D1",
+        "inoculant": "M0",
+        "cell": "D1×M0"
+      },
+      {
+        "block": "B01",
+        "position": 3,
+        "plotId": "B01-3",
+        "disinfection": "D1",
+        "inoculant": "M1",
+        "cell": "D1×M1"
+      },
+      {
+        "block": "B01",
+        "position": 4,
+        "plotId": "B01-4",
+        "disinfection": "D0",
+        "inoculant": "M2",
+        "cell": "D0×M2"
+      },
+      {
+        "block": "B01",
+        "position": 5,
+        "plotId": "B01-5",
+        "disinfection": "D0",
+        "inoculant": "M0",
+        "cell": "D0×M0"
+      },
+      {
+        "block": "B01",
+        "position": 6,
+        "plotId": "B01-6",
+        "disinfection": "D0",
+        "inoculant": "M1",
+        "cell": "D0×M1"
+      },
+      {
+        "block": "B02",
+        "position": 1,
+        "plotId": "B02-1",
+        "disinfection": "D0",
+        "inoculant": "M2",
+        "cell": "D0×M2"
+      },
+      {
+        "block": "B02",
+        "position": 2,
+        "plotId": "B02-2",
+        "disinfection": "D1",
+        "inoculant": "M1",
+        "cell": "D1×M1"
+      },
+      {
+        "block": "B02",
+        "position": 3,
+        "plotId": "B02-3",
+        "disinfection": "D0",
+        "inoculant": "M0",
+        "cell": "D0×M0"
+      },
+      {
+        "block": "B02",
+        "position": 4,
+        "plotId": "B02-4",
+        "disinfection": "D1",
+        "inoculant": "M0",
+        "cell": "D1×M0"
+      },
+      {
+        "block": "B02",
+        "position": 5,
+        "plotId": "B02-5",
+        "disinfection": "D1",
+        "inoculant": "M2",
+        "cell": "D1×M2"
+      },
+      {
+        "block": "B02",
+        "position": 6,
+        "plotId": "B02-6",
+        "disinfection": "D0",
+        "inoculant": "M1",
+        "cell": "D0×M1"
+      },
+      {
+        "block": "B03",
+        "position": 1,
+        "plotId": "B03-1",
+        "disinfection": "D1",
+        "inoculant": "M1",
+        "cell": "D1×M1"
+      },
+      {
+        "block": "B03",
+        "position": 2,
+        "plotId": "B03-2",
+        "disinfection": "D1",
+        "inoculant": "M2",
+        "cell": "D1×M2"
+      },
+      {
+        "block": "B03",
+        "position": 3,
+        "plotId": "B03-3",
+        "disinfection": "D1",
+        "inoculant": "M0",
+        "cell": "D1×M0"
+      },
+      {
+        "block": "B03",
+        "position": 4,
+        "plotId": "B03-4",
+        "disinfection": "D0",
+        "inoculant": "M0",
+        "cell": "D0×M0"
+      },
+      {
+        "block": "B03",
+        "position": 5,
+        "plotId": "B03-5",
+        "disinfection": "D0",
+        "inoculant": "M1",
+        "cell": "D0×M1"
+      },
+      {
+        "block": "B03",
+        "position": 6,
+        "plotId": "B03-6",
+        "disinfection": "D0",
+        "inoculant": "M2",
+        "cell": "D0×M2"
+      },
+      {
+        "block": "B04",
+        "position": 1,
+        "plotId": "B04-1",
+        "disinfection": "D0",
+        "inoculant": "M2",
+        "cell": "D0×M2"
+      },
+      {
+        "block": "B04",
+        "position": 2,
+        "plotId": "B04-2",
+        "disinfection": "D0",
+        "inoculant": "M1",
+        "cell": "D0×M1"
+      },
+      {
+        "block": "B04",
+        "position": 3,
+        "plotId": "B04-3",
+        "disinfection": "D0",
+        "inoculant": "M0",
+        "cell": "D0×M0"
+      },
+      {
+        "block": "B04",
+        "position": 4,
+        "plotId": "B04-4",
+        "disinfection": "D1",
+        "inoculant": "M1",
+        "cell": "D1×M1"
+      },
+      {
+        "block": "B04",
+        "position": 5,
+        "plotId": "B04-5",
+        "disinfection": "D1",
+        "inoculant": "M2",
+        "cell": "D1×M2"
+      },
+      {
+        "block": "B04",
+        "position": 6,
+        "plotId": "B04-6",
+        "disinfection": "D1",
+        "inoculant": "M0",
+        "cell": "D1×M0"
+      }
+    ]
+  }
+}
